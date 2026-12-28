@@ -2,7 +2,9 @@
 .claude/
 build/
 app/build/
-releases/
+releases/*
+!releases/build-info.txt
+!releases/MythModeration-latest.jar
 node_modules/
 gateway/licensed-builds/
 gateway/node_modules/
