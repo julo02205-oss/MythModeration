@@ -22,14 +22,14 @@
             return base.startsWith('wss://') ? `${base}/admin` : `wss://${base}/admin`;
         }
 
-        // Production mythmoderation.net domains → panel.mythmoderation.net
+        // Production mythmoderation.net domains → admin.originascendants.com
         if (hostname === 'mythmoderation.net' || hostname.endsWith('.mythmoderation.net')) {
-            return 'wss://panel.mythmoderation.net/admin';
+            return 'wss://admin.originascendants.com/admin';
         }
 
-        // Cloudflare Pages (mythmoderation.pages.dev) → panel.mythmoderation.net
+        // Cloudflare Pages (mythmoderation.pages.dev) → admin.originascendants.com
         if (hostname.endsWith('.pages.dev')) {
-            return 'wss://panel.mythmoderation.net/admin';
+            return 'wss://admin.originascendants.com/admin';
         }
 
         // Default fallback for localhost/direct hosting

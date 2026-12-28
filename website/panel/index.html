@@ -308,7 +308,7 @@
             e.target.value = e.target.value.toUpperCase();
         });
 
-        // Check URL for server ID (panel.mythmoderation.net/{serverid}/)
+        // Check URL for server ID (admin.originascendants.com/{serverid}/)
         const pathMatch = window.location.pathname.match(/^\/([A-Za-z0-9]{8})\/?$/);
         if (pathMatch) {
             document.getElementById('serverIdInput').value = pathMatch[1].toUpperCase();

@@ -190,7 +190,7 @@ public class AIClient {
         var settings = plugin.getConfigManager().getSettings();
 
         // Build the gateway AI endpoint URL from the gateway WebSocket URL
-        // wss://gateway.mythmoderation.net/server -> https://gateway.mythmoderation.net/api/ai/chat
+        // wss://admin.originascendants.com/server -> https://admin.originascendants.com/api/ai/chat
         String gatewayHttpUrl = deriveGatewayHttpUrl(settings.getGatewayUrl());
         if (gatewayHttpUrl == null) {
             plugin.getLogger().warning("Cannot derive gateway HTTP URL from: " + settings.getGatewayUrl());

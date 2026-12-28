@@ -340,7 +340,7 @@ public final class MythModeration extends JavaPlugin {
             }
         }
 
-        // Initialize gateway client if enabled (connects to gateway.mythmoderation.net)
+        // Initialize gateway client if enabled (connects to admin.originascendants.com)
         if (configManager.getSettings().isGatewayEnabled()) {
             logStartup("Initializing gateway client...");
             this.gatewayClient = new com.mythmoderation.gateway.GatewayClient(this);

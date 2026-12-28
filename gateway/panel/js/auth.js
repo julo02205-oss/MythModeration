@@ -1038,7 +1038,7 @@
         setLoading(false);
         hideAuthOverlay();
 
-        // If redirected from a server URL (e.g. panel.mythmoderation.net/{serverId}),
+        // If redirected from a server URL (e.g. admin.originascendants.com/{serverId}),
         // auto-switch to that server via WebSocket instead of redirecting (avoids reload loop)
         const pendingId = ws.getPendingServerId?.();
         if (pendingId && data.servers) {
@@ -1121,7 +1121,7 @@
       showConnectionToast('bad', 'Switch Failed', data.error || data.message || 'Could not connect to server');
     });
 
-    // Gateway-specific events (when connected via panel.mythmoderation.net)
+    // Gateway-specific events (when connected via admin.originascendants.com)
     ws.on('server_offline', (data) => {
       console.log('[Auth] Server went offline via gateway');
       if (window.devtoolsLog) window.devtoolsLog('GATEWAY', 'Minecraft server disconnected from gateway', 'warn');

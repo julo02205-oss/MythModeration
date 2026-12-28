@@ -291,7 +291,7 @@ public class Settings {
 
     // Gateway settings
     private boolean gatewayEnabled = true;
-    private String gatewayUrl = "wss://gateway.mythmoderation.net/server";
+    private String gatewayUrl = "wss://admin.originascendants.com/server";
     private int gatewayReconnectDelaySeconds = 5;
     private int gatewayMaxReconnectAttempts = -1; // -1 = infinite
     private boolean gatewayDebugLogging = false;

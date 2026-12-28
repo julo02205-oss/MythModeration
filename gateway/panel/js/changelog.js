@@ -400,7 +400,7 @@ window.MX_CHANGELOGS = [
         type: "improved",
         title: "Improvements",
         items: [
-          "**Gateway Server Access** - panel.mythmoderation.net now always shows server list first; clicking a server auto-authenticates and redirects",
+          "**Gateway Server Access** - admin.originascendants.com now always shows server list first; clicking a server auto-authenticates and redirects",
           "**Theme Color Storage** - Theme color is now stored in the gateway database when using gateway mode, persisting across sessions",
           "**Update Banner** - Added dismiss button to the plugin update notification bar"
         ]

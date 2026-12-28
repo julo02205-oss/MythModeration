@@ -329,7 +329,7 @@ public class MxCommand extends BaseCommand {
         // Show gateway info
         var gateway = plugin.getGatewayClient();
         if (gateway != null) {
-            sendMessage(sender, "<gray>Gateway URL: <aqua>panel.mythmoderation.net/" + identity.getUrlPrefix() + "/");
+            sendMessage(sender, "<gray>Gateway URL: <aqua>admin.originascendants.com/" + identity.getUrlPrefix() + "/");
         } else if (!plugin.getConfigManager().getSettings().isGatewayEnabled()) {
             sendMessage(sender, "<gray>Gateway: <yellow>Disabled (opt-out)");
         } else {
@@ -864,7 +864,7 @@ public class MxCommand extends BaseCommand {
         // Show gateway URL if connected
         if (gateway != null && gateway.isConnected()) {
             String urlPrefix = identity.getUrlPrefix();
-            String gatewayUrl = "https://panel.mythmoderation.net/" + urlPrefix + "/";
+            String gatewayUrl = "https://admin.originascendants.com/" + urlPrefix + "/";
 
             sendMessage(sender, "<green><bold>Gateway Mode</bold> <gray>(Recommended)");
             sendMessage(sender, "");
@@ -959,7 +959,7 @@ public class MxCommand extends BaseCommand {
             if (identity != null) {
                 sendMessage(sender, "<gray>Server ID: <white>" + identity.getServerId());
                 sendMessage(sender, "<gray>URL Prefix: <white>" + identity.getUrlPrefix());
-                sendMessage(sender, "<gray>Panel URL: <aqua>panel.mythmoderation.net/" + identity.getUrlPrefix() + "/");
+                sendMessage(sender, "<gray>Panel URL: <aqua>admin.originascendants.com/" + identity.getUrlPrefix() + "/");
             }
 
             // Uptime
@@ -1010,7 +1010,7 @@ public class MxCommand extends BaseCommand {
                 var identity = plugin.getServerIdentity();
                 sendMessage(sender, "<green>Successfully connected to gateway!");
                 if (identity != null) {
-                    sendMessage(sender, "<gray>Panel URL: <aqua>panel.mythmoderation.net/" + identity.getUrlPrefix() + "/");
+                    sendMessage(sender, "<gray>Panel URL: <aqua>admin.originascendants.com/" + identity.getUrlPrefix() + "/");
                 }
             } else {
                 sendMessage(sender, "<yellow>Connection in progress... Check <white>/myths gateway status<yellow> in a moment.");

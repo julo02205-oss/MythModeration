@@ -58,8 +58,8 @@ webpanel:
 ### Gateway (Easy Panel Access)
 ```yaml
 gateway:
-  enabled: true            # Connects to gateway.mythmoderation.net
-  # When enabled, your panel is accessible at: panel.mythmoderation.net/{server-id}/
+  enabled: true            # Connects to admin.originascendants.com
+  # When enabled, your panel is accessible at: admin.originascendants.com/{server-id}/
   # No port forwarding or SSL setup required!
 ```
 
@@ -148,7 +148,7 @@ replay:
 
 **Option A: Via Gateway (Recommended)**
 - Ensure `gateway.enabled: true` in config
-- The panel URL will be: `panel.mythmoderation.net/{your-server-id}/`
+- The panel URL will be: `admin.originascendants.com/{your-server-id}/`
 - Your server ID is logged on startup: `[MythModeration] [Identity] Server ID: abc1def2`
 
 **Option B: Direct Access**
@@ -423,7 +423,7 @@ The web panel is a browser-based staff interface for managing your server.
 
 ### Access Methods
 
-1. **Gateway (easiest):** `panel.mythmoderation.net/{server-id}/` - no port forwarding needed
+1. **Gateway (easiest):** `admin.originascendants.com/{server-id}/` - no port forwarding needed
 2. **Direct:** `http://your-ip:8080` - requires port 8080 open
 3. **Quick link:** Run `/myths connect` in-game for a 30-minute auth link
 4. **Permanent token:** Run `/myths gettoken` for a reusable token

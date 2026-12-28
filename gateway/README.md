@@ -85,7 +85,7 @@ You should see:
 ```
 Browser (Staff Panel)                    Minecraft Server
         │                                       │
-        │ wss://gateway.mythmoderation.net/panel/abc123
+        │ wss://admin.originascendants.com/panel/abc123
         │                                       │
         ▼                                       │
 ┌───────────────────────────────────────────────┴───────┐
@@ -98,7 +98,7 @@ Browser (Staff Panel)                    Minecraft Server
 │                                    ▲                   │
 └────────────────────────────────────┼───────────────────┘
                                      │
-                                     │ wss://gateway.mythmoderation.net/server
+                                     │ wss://admin.originascendants.com/server
                                      │
                               Minecraft Server
                               (MythModeration Plugin)
@@ -230,9 +230,9 @@ PORT=8080 npm start
    credentials-file: ~/.cloudflared/<your-tunnel-id>.json
 
    ingress:
-     - hostname: gateway.mythmoderation.net
+     - hostname: admin.originascendants.com
        service: http://localhost:3000
-     - hostname: panel.mythmoderation.net
+     - hostname: admin.originascendants.com
        service: http://localhost:3000
      - service: http_status:404
    ```

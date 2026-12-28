@@ -31,7 +31,7 @@
 
   // Gateway configuration - domains that indicate we're using gateway mode
   const GATEWAY_DOMAINS = [
-    'panel.mythmoderation.net',       // Custom domain (production)
+    'admin.originascendants.com',       // Custom domain (production)
     'mythmoderation.net',             // Main site (admin panel at /admin)
     'panel-mythmoderation.pages.dev', // Cloudflare Pages subdomain (staging)
     'trycloudflare.com'        // Quick Tunnel domain (temporary testing)
@@ -59,14 +59,14 @@
       return base.startsWith('wss://') ? `${base}/panel` : `wss://${base}/panel`;
     }
 
-    // Default for production mythmoderation.net domains → panel.mythmoderation.net
-    if (hostname === 'panel.mythmoderation.net' || hostname === 'mythmoderation.net' || hostname.endsWith('.mythmoderation.net')) {
-      return 'wss://panel.mythmoderation.net/panel';
+    // Default for production mythmoderation.net domains → admin.originascendants.com
+    if (hostname === 'admin.originascendants.com' || hostname === 'mythmoderation.net' || hostname.endsWith('.mythmoderation.net')) {
+      return 'wss://admin.originascendants.com/panel';
     }
 
-    // Cloudflare Pages (mythmoderation.pages.dev) → panel.mythmoderation.net
+    // Cloudflare Pages (mythmoderation.pages.dev) → admin.originascendants.com
     if (hostname.endsWith('.pages.dev')) {
-      return 'wss://panel.mythmoderation.net/panel';
+      return 'wss://admin.originascendants.com/panel';
     }
 
     // Fallback for localhost/direct hosting
@@ -77,7 +77,7 @@
 
   /**
    * Derive the gateway HTTP(S) base URL from the WS URL.
-   * e.g. wss://panel.mythmoderation.net/panel → https://panel.mythmoderation.net
+   * e.g. wss://admin.originascendants.com/panel → https://admin.originascendants.com
    */
   function getGatewayHttpUrl() {
     const wsUrl = GATEWAY_WS_URL;
@@ -151,7 +151,7 @@
 
   /**
    * Connect to gateway in global mode (server list page, no server prefix)
-   * Used when visiting panel.mythmoderation.net without a server ID
+   * Used when visiting admin.originascendants.com without a server ID
    */
   function connectGlobalPanel() {
     if (connectionState === ConnectionState.CONNECTING || connectionState === ConnectionState.CONNECTED) {

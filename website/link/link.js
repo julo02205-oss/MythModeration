@@ -5,8 +5,8 @@
 (function() {
     'use strict';
 
-    const GATEWAY_URL = 'https://panel.mythmoderation.net';
-    const PANEL_URL = 'https://panel.mythmoderation.net';
+    const GATEWAY_URL = 'https://admin.originascendants.com';
+    const PANEL_URL = 'https://admin.originascendants.com';
 
     // State
     let currentStep = 1;

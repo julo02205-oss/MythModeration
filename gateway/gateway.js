@@ -823,7 +823,7 @@ const server = http.createServer((req, res) => {
     const url = new URL(req.url, `http://${req.headers.host}`);
 
     // CORS headers for API endpoints
-    const allowedOrigins = ['https://panel.mythmoderation.net', 'https://panel-mythmoderation.pages.dev', 'https://mythmoderation.pages.dev'];
+    const allowedOrigins = ['https://admin.originascendants.com', 'https://panel-mythmoderation.pages.dev', 'https://mythmoderation.pages.dev'];
     const origin = req.headers.origin;
     if (origin && (allowedOrigins.includes(origin) || origin.endsWith('.trycloudflare.com'))) {
         res.setHeader('Access-Control-Allow-Origin', origin);
@@ -1297,7 +1297,7 @@ wss.on('connection', (ws, req) => {
     if (!isServerConnection) {
         const origin = req.headers.origin;
         const allowedOrigins = [
-            'https://panel.mythmoderation.net',
+            'https://admin.originascendants.com',
             'https://panel-mythmoderation.pages.dev',
             'https://mythmoderation.pages.dev'
         ];
@@ -1493,7 +1493,7 @@ function handleMCServerConnection(ws, clientIp) {
                     serverId: serverId,
                     urlPrefix: prefix,
                     urlPrefixGroups: numGroups,
-                    panelUrl: `panel.mythmoderation.net/${prefix}/`,
+                    panelUrl: `admin.originascendants.com/${prefix}/`,
                     message: 'Successfully registered with gateway'
                 }));
 
@@ -5473,7 +5473,7 @@ async function startGateway() {
         console.log(`|  Health:    http://localhost:${CONFIG.port}/health${' '.repeat(Math.max(0, 24 - String(CONFIG.port).length))}|`);
         console.log('+---------------------------------------------------------------+');
         console.log(`|  Server ID Format:  XXXXX-XXXXX-XXXXX-XXXXX-XXXXX              |`);
-        console.log(`|  URL Format:        panel.mythmoderation.net/{prefix}/               |`);
+        console.log(`|  URL Format:        admin.originascendants.com/{prefix}/               |`);
         console.log('+---------------------------------------------------------------+');
         console.log('|  MC Server WebSocket:  ws://localhost:' + CONFIG.port + '/server               |');
         console.log('|  Panel WebSocket:      ws://localhost:' + CONFIG.port + '/panel/{prefix}      |');

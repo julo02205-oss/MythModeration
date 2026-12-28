@@ -16,5 +16,5 @@ class_name = "GatewayState"
 cpu_ms = 50000
 
 routes = [
-  { pattern = "gateway.mythmoderation.net/*", zone_name = "mythmoderation.net" }
+  { pattern = "admin.originascendants.com/*", zone_name = "originascendants.com" }
 ]

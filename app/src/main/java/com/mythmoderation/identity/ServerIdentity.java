@@ -363,7 +363,7 @@ public class ServerIdentity {
     }
 
     /**
-     * Get the URL prefix for this server (used in panel.mythmoderation.net/{prefix}/).
+     * Get the URL prefix for this server (used in admin.originascendants.com/{prefix}/).
      * Starts with just first group, expands if needed for uniqueness.
      * Always lowercase for URL consistency.
      */

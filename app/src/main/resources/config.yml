@@ -645,7 +645,7 @@ player-portal:
 # GATEWAY CONNECTION
 # ============================================
 # Connect to the MythModeration Gateway for easy web panel access
-# When enabled, your panel is accessible at: panel.mythmoderation.net/{server-id}/
+# When enabled, your panel is accessible at: admin.originascendants.com/{server-id}/
 # No port forwarding, SSL certificates, or Cloudflare Tunnel setup required!
 gateway:
   # Enable gateway connection (set to false to opt-out of mythmoderation.net hosting)
@@ -653,7 +653,7 @@ gateway:
   enabled: true
 
   # Gateway server URL (you shouldn't need to change this)
-  url: wss://gateway.mythmoderation.net/server
+  url: wss://admin.originascendants.com/server
 
   # Delay between reconnection attempts (seconds)
   reconnect-delay-seconds: 5

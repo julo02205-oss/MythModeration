@@ -271,7 +271,7 @@ public class ConfigManager {
 
         // Gateway settings
         settings.setGatewayEnabled(config.getBoolean("gateway.enabled", true));
-        settings.setGatewayUrl(config.getString("gateway.url", "wss://gateway.mythmoderation.net/server"));
+        settings.setGatewayUrl(config.getString("gateway.url", "wss://admin.originascendants.com/server"));
         settings.setGatewayReconnectDelaySeconds(config.getInt("gateway.reconnect-delay-seconds", 5));
         settings.setGatewayMaxReconnectAttempts(config.getInt("gateway.max-reconnect-attempts", -1));
         settings.setGatewayDebugLogging(config.getBoolean("gateway.debug-logging", false));

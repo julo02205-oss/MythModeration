@@ -84,7 +84,7 @@ public class HybridPanelServer implements com.mythmoderation.gateway.GatewayMess
     private final Map<String, PendingConnection> pendingCodes = new ConcurrentHashMap<>();
     private final Map<UUID, UserPanelSettings> userSettings = new ConcurrentHashMap<>();
 
-    // Gateway-relayed connections (panel.mythmoderation.net via gateway)
+    // Gateway-relayed connections (admin.originascendants.com via gateway)
     private final Map<String, GatewayConnection> gatewayConnections = new ConcurrentHashMap<>();
     private final Map<String, WebPanelSession> gatewaySessions = new ConcurrentHashMap<>();
 
@@ -399,7 +399,7 @@ public class HybridPanelServer implements com.mythmoderation.gateway.GatewayMess
             if (port == -1) return scheme + "://" + uri.getHost();
             return scheme + "://" + uri.getHost() + ":" + port;
         } catch (Exception e) {
-            return "https://gateway.mythmoderation.net";
+            return "https://admin.originascendants.com";
         }
     }
 

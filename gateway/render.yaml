@@ -15,4 +15,4 @@ services:
       - key: NODE_ENV
         value: production
       - key: GATEWAY_URL
-        value: https://gateway.mythmoderation.net
+        value: https://admin.originascendants.com
