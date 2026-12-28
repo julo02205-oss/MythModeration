@@ -1,0 +1,45 @@
+package com.mythmoderation.commands.utility;
+
+import com.mythmoderation.MythModeration;
+import com.mythmoderation.commands.BaseCommand;
+import org.bukkit.command.CommandSender;
+import org.bukkit.entity.Player;
+
+import java.util.Arrays;
+import java.util.List;
+
+public class StaffChatCommand extends BaseCommand {
+
+    public StaffChatCommand(MythModeration plugin) {
+        super(plugin, "mythmoderation.staffchat", true);
+    }
+
+    @Override
+    protected void execute(CommandSender sender, String[] args) {
+        Player player = (Player) sender;
+
+        if (args.length == 0) {
+            plugin.getStaffChatManager().toggleStaffChat(player);
+            return;
+        }
+
+        String firstArg = args[0].toLowerCase();
+
+        switch (firstArg) {
+            case "on" -> plugin.getStaffChatManager().enableStaffChat(player);
+            case "off" -> plugin.getStaffChatManager().disableStaffChat(player);
+            default -> {
+                String message = joinArgs(args, 0);
+                plugin.getStaffChatManager().sendMessage(player, message);
+            }
+        }
+    }
+
+    @Override
+    protected List<String> tabComplete(CommandSender sender, String[] args) {
+        if (args.length == 1) {
+            return filterCompletions(Arrays.asList("on", "off"), args[0]);
+        }
+        return super.tabComplete(sender, args);
+    }
+}

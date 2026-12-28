@@ -1,0 +1,26 @@
+{
+  "name": "mythmoderation-gateway",
+  "version": "1.0.0",
+  "description": "MythModeration Gateway Server - Routes panel traffic to Minecraft servers",
+  "main": "gateway.js",
+  "scripts": {
+    "start": "node gateway.js",
+    "dev": "node --watch gateway.js",
+    "build-licensed": "node scripts/build-licensed.js"
+  },
+  "dependencies": {
+    "argon2": "^0.44.0",
+    "sql.js": "^1.11.0",
+    "ws": "^8.19.0"
+  },
+  "optionalDependencies": {
+    "better-sqlite3": "^11.7.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "author": "MythModeration",
+  "license": "MIT",
+  "keywords": [],
+  "type": "commonjs"
+}

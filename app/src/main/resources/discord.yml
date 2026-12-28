@@ -1,0 +1,12 @@
+enabled: false
+webhook-url: ""
+notifications:
+  bans: true
+  tempbans: true
+  mutes: true
+  tempmutes: true
+  warnings: true
+  kicks: true
+  reports: true
+  report_resolutions: true
+  revocations: true

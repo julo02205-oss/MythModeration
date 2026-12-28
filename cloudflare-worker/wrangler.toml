@@ -1,0 +1,17 @@
+name = "mythmoderation-license-api"
+main = "license-api.js"
+compatibility_date = "2024-01-01"
+
+# KV Namespace for license token storage
+kv_namespaces = [
+  { binding = "LICENSE_TOKENS", id = "582b8409c59a497f9b9d07d34e639253", preview_id = "bcca0df02a5c427cb7677f460e9c21eb" }
+]
+
+# Routes - Deploy to license.mythmoderation.net
+routes = [
+  { pattern = "license.mythmoderation.net/*", zone_name = "mythmoderation.net" }
+]
+
+# Environment variables (set via wrangler secret)
+# wrangler secret put PRIVATE_KEY
+# wrangler secret put ADMIN_SECRET

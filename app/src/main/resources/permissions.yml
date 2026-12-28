@@ -1,0 +1,21 @@
+permissions:
+  command.ban: mythmoderation.command.ban
+  command.tempban: mythmoderation.command.tempban
+  command.unban: mythmoderation.command.unban
+  command.mute: mythmoderation.command.mute
+  command.tempmute: mythmoderation.command.tempmute
+  command.unmute: mythmoderation.command.unmute
+  command.kick: mythmoderation.command.kick
+  command.warn: mythmoderation.command.warn
+  command.history: mythmoderation.command.history
+  command.freeze: mythmoderation.command.freeze
+  command.report: mythmoderation.command.report
+  command.reports: mythmoderation.command.reports
+  command.staffchat: mythmoderation.command.staffchat
+  command.staffmode: mythmoderation.command.staffmode
+  command.vanish: mythmoderation.command.vanish
+  command.invsee: mythmoderation.command.invsee
+  command.endersee: mythmoderation.command.endersee
+  command.reload: mythmoderation.command.reload
+  notify.reports: mythmoderation.notify.reports
+  bypass.mute: mythmoderation.bypass.mute

@@ -1,0 +1,1645 @@
+name: MythModeration
+version: '${version}'
+main: com.mythmoderation.MythModeration
+api-version: '1.21'
+description: |
+  Advanced, premium moderation for Minecraft.
+  MythModeration is a derived moderation platform based on the MythModeration source
+  foundation, with attribution to the original authors.
+author: MythModeration, MythModeration Contributors
+
+  Copyright (c) 2024-2026 MythModeration. All rights reserved.
+  The MythModeration Web Panel and all associated assets are proprietary software.
+  Redistribution, modification, or commercial use of the web panel component
+  is strictly prohibited without explicit written permission from MythModeration.
+author: MythModeration, ADF Industries
+website: https://github.com/mythmoderation/mythmoderation
+softdepend:
+  - LuckPerms
+  - PlaceholderAPI
+  - Essentials
+  - CustomJoinMessages
+  - AlonsoJoin
+  - Grim
+  - Vulcan
+  - Matrix
+  - Spartan
+  - Intave
+  - Karhu
+  - Polar
+  - NoCheatPlus
+  - spark
+  - Citizens
+  - CoreProtect
+  - Geyser-Spigot
+  - floodgate
+  - voicechat
+  - BlueMap
+
+commands:
+  # Main Command
+  mythmoderation:
+    description: Main MythModeration command with administrative subcommands
+    usage: /<command> [subcommand] [args]
+    aliases: [myths, mx]
+
+  # Core Punishment Commands
+  ban:
+    description: Ban a player from the server
+    usage: /<command> <player> [duration] [reason] [flags]
+    permission: mythmoderation.ban
+
+  mute:
+    description: Mute a player, preventing them from chatting
+    usage: /<command> <player> [duration] [reason] [flags]
+    permission: mythmoderation.mute
+
+  warn:
+    description: Warn a player
+    usage: /<command> <player> [duration] [reason] [flags]
+    permission: mythmoderation.warn
+
+  kick:
+    description: Kick a player from the server
+    usage: /<command> <player> [reason] [flags]
+    permission: mythmoderation.kick
+
+  # Temporary Punishment Commands
+  tempban:
+    description: Temporarily ban a player (duration required)
+    usage: /<command> <player> <duration> [reason] [flags]
+    permission: mythmoderation.tempban
+
+  tempmute:
+    description: Temporarily mute a player (duration required)
+    usage: /<command> <player> <duration> [reason] [flags]
+    permission: mythmoderation.tempmute
+
+  # IP-Based Punishment Commands
+  ipban:
+    description: Ban a player by IP address
+    usage: /<command> <player> [duration] [reason] [flags]
+    permission: mythmoderation.ipban
+    aliases: [banip, ban-ip]
+
+  ipmute:
+    description: Mute a player by IP address
+    usage: /<command> <player> [duration] [reason] [flags]
+    permission: mythmoderation.ipmute
+    aliases: [muteip]
+
+  # Unpunishment Commands
+  unban:
+    description: Remove an active ban
+    usage: /<command> <player|id> [reason] [flags]
+    permission: mythmoderation.unban
+
+  unmute:
+    description: Remove an active mute
+    usage: /<command> <player|id> [reason] [flags]
+    permission: mythmoderation.unmute
+
+  unwarn:
+    description: Remove an active warning
+    usage: /<command> <player|id> [reason] [flags]
+    permission: mythmoderation.unwarn
+
+  # Check Commands
+  check:
+    description: Check comprehensive player information
+    usage: /<command> <player>
+    permission: mythmoderation.check
+
+  checkban:
+    description: Check if a player is banned
+    usage: /<command> <user|id>
+    permission: mythmoderation.checkban
+
+  checkmute:
+    description: Check if a player is muted
+    usage: /<command> <user|id>
+    permission: mythmoderation.checkmute
+
+  checkwarn:
+    description: Check active warnings for a player
+    usage: /<command> <user|id>
+    permission: mythmoderation.checkwarn
+
+  # Activity Log Commands
+  history:
+    description: View punishment history and activity logs for a player
+    usage: /<command> <user> [type]
+    permission: mythmoderation.logs
+    aliases: [hist, log]
+
+  staffhistory:
+    description: View punishments executed by a staff member
+    usage: /<command> <staff> [type]
+    permission: mythmoderation.staffhistory
+    aliases: [staffhist]
+
+  warnings:
+    description: View active warnings (for self or specified player)
+    usage: /<command> [user]
+    permission: mythmoderation.warnings
+
+  banlist:
+    description: View a paginated list of active bans
+    usage: /<command> [page]
+    permission: mythmoderation.banlist
+
+  mutelist:
+    description: View a paginated list of active mutes
+    usage: /<command> [page]
+    permission: mythmoderation.mutelist
+
+  warnlist:
+    description: View a paginated list of active warnings
+    usage: /<command> [page]
+    permission: mythmoderation.warnlist
+
+  viewpunishment:
+    description: View detailed information about a punishment by case ID
+    usage: /<command> <caseId>
+    permission: mythmoderation.command.viewpunishment
+    aliases: [vp, case, punishinfo]
+
+  # Account & IP Commands
+  dupeip:
+    description: Display associated accounts of a user or IP
+    usage: /<command> <user|ip>
+    permission: mythmoderation.dupeip
+    aliases: [alts, checkalts]
+
+  iphistory:
+    description: Display IP history for a user (console default)
+    usage: /<command> <user|ip>
+    permission: mythmoderation.iphistory
+
+  ipreport:
+    description: Show duplicate IPs among online players
+    usage: /<command>
+    permission: mythmoderation.ipreport
+
+  geoip:
+    description: Display a user's country based on IP
+    usage: /<command> <user>
+    permission: mythmoderation.geoip
+
+  lastuuid:
+    description: Display a user's UUID
+    usage: /<command> <user>
+    permission: mythmoderation.lastuuid
+
+  namehistory:
+    description: Display previous usernames for a player
+    usage: /<command> <user>
+    permission: mythmoderation.namehistory
+
+  automodhistory:
+    description: View a player's automod trigger history
+    usage: /<command> <player> [page|-gui]
+    aliases: [amhistory, automodlog]
+    permission: mythmoderation.log.automod
+
+  nickhistory:
+    description: View a player's nickname change history
+    usage: /<command> <player> [page|-gui]
+    aliases: [nicknamehistory, nicklog]
+    permission: mythmoderation.log.nicknames
+
+  # Admin Commands
+  lockdown:
+    description: Enable or disable server lockdown mode
+    usage: /<command> [server:local|global] [end]
+    permission: mythmoderation.lockdown
+
+  prunehistory:
+    description: Remove inactive punishments from history
+    usage: /<command> <user> [duration]
+    permission: mythmoderation.prunehistory
+
+  staffrollback:
+    description: Rollback all punishments executed by a staff member
+    usage: /<command> <staff> [duration]
+    permission: mythmoderation.staffrollback
+
+  punish:
+    description: Open punishment GUI
+    usage: /<command> [player]
+    permission: mythmoderation.punish
+
+  modlog:
+    description: View moderation log for a player
+    usage: /<command> <player> [filter]
+    permission: mythmoderation.modlog
+
+  staffchat:
+    description: Staff chat toggle or message
+    usage: /<command> <on|off|message>
+    aliases: [sc]
+    permission: mythmoderation.staffchat
+
+  staffhelp:
+    description: Request help from staff
+    usage: /<command>
+    permission: mythmoderation.staffhelp
+
+  watchlist:
+    description: Manage watchlist of suspicious players
+    usage: /<command> [gui|add|remove|list|note|check] [player] [reason/note]
+    aliases: [wl]
+    permission: mythmoderation.command.watchlist
+
+  vanish:
+    description: Toggle vanish mode and manage vanished players
+    usage: /<command> [toggle|enable|disable|player|list] [player]
+    aliases: [v]
+    permission: mythmoderation.vanish
+
+  cmdblacklist:
+    description: Blacklist a command for a player
+    usage: /<command> <player> <command> [duration]
+    permission: mythmoderation.cmdblacklist
+
+  cmdunblacklist:
+    description: Remove command blacklist from a player
+    usage: /<command> <player> <command>
+    permission: mythmoderation.cmdunblacklist
+
+  cmdhistory:
+    description: View command history for a player
+    usage: /<command> <player> [page]
+    permission: mythmoderation.cmdhistory
+
+  log:
+    description: View player activity log
+    usage: /<command> <player> [action:type] [time:duration] [page]
+    permission: mythmoderation.log
+    aliases: [activitylog, playerlog]
+
+  seen:
+    description: View when a player was last seen and player info
+    usage: /<command> <player>
+    permission: mythmoderation.command.seen
+    aliases: [playerinfo, lastseen]
+
+  disguise:
+    description: Disguise as another player
+    usage: /<command> [name] [rank] | gui | remove
+    aliases: [d]
+    permission: mythmoderation.disguise
+
+  disguisename:
+    description: Change disguise name
+    usage: /<command> <name>
+    aliases: [dname]
+    permission: mythmoderation.disguise
+
+  disguiseskin:
+    description: Change disguise skin
+    usage: /<command> <playerName>
+    aliases: [dskin]
+    permission: mythmoderation.disguise
+
+  rules:
+    description: View server rules
+    usage: /<command> [page|rule#|category]
+    aliases: [serverrules]
+    permission: mythmoderation.rules
+
+  # Staff Utility Commands
+  fly:
+    description: Toggle flight mode for yourself or another player
+    usage: /<command> [player]
+    aliases: [mxfly, flight]
+    permission: mythmoderation.command.fly
+
+  broadcast:
+    description: Broadcast a message to all players
+    usage: /<command> <message>
+    aliases: [bc, mxbc, announce]
+    permission: mythmoderation.command.broadcast
+
+  invsee:
+    description: View another player's inventory
+    usage: /<command> <player>
+    aliases: [mxinvsee, openinv]
+    permission: mythmoderation.command.invsee
+
+  echest:
+    description: View a player's ender chest
+    usage: /<command> [player]
+    aliases: [enderchest, endersee, mxechest]
+    permission: mythmoderation.command.echest
+
+  # Replay system commands
+  replay:
+    description: Replay system - record and playback player actions
+    usage: /<command> [start|stop|play|list|search|delete|status|help] [args]
+    aliases: [replays]
+    permission: mythmoderation.command.admin
+
+  # Shorthand aliases for moderation commands
+  mban:
+    description: Shorthand for /ban
+    permission: mythmoderation.ban
+
+  munban:
+    description: Shorthand for /unban
+    permission: mythmoderation.unban
+
+  mmute:
+    description: Shorthand for /mute
+    permission: mythmoderation.mute
+
+  munmute:
+    description: Shorthand for /unmute
+    permission: mythmoderation.unmute
+
+  mwarn:
+    description: Shorthand for /warn
+    permission: mythmoderation.warn
+
+  munwarn:
+    description: Shorthand for /unwarn
+    permission: mythmoderation.unwarn
+
+  mkick:
+    description: Shorthand for /kick
+    permission: mythmoderation.kick
+
+  # Mass Punishment Commands
+  masswarn:
+    description: Warn multiple players at once
+    usage: /<command> <player1,player2,...> [duration] <reason>
+    permission: mythmoderation.masswarn
+
+  massmute:
+    description: Mute multiple players at once
+    usage: /<command> <player1,player2,...> <duration> <reason>
+    permission: mythmoderation.massmute
+
+  masskick:
+    description: Kick multiple players at once
+    usage: /<command> <player1,player2,...> <reason>
+    permission: mythmoderation.masskick
+
+  massban:
+    description: Ban multiple players at once
+    usage: /<command> <player1,player2,...> <duration> <reason>
+    permission: mythmoderation.massban
+
+  massunwarn:
+    description: Remove a mass warning by case ID
+    usage: /<command> <caseId>
+    permission: mythmoderation.massunwarn
+
+  massunmute:
+    description: Remove a mass mute by case ID
+    usage: /<command> <caseId>
+    permission: mythmoderation.massunmute
+
+  massunban:
+    description: Remove a mass ban by case ID
+    usage: /<command> <caseId>
+    permission: mythmoderation.massunban
+
+permissions:
+  # ==================== WILDCARD PERMISSIONS ====================
+  mythmoderation.*:
+    description: Access to all MythModeration features
+    default: op
+    children:
+      mythmoderation.command.*: true
+      mythmoderation.bypass.*: true
+      mythmoderation.alerts.*: true
+      mythmoderation.info.*: true
+      mythmoderation.logs.*: true
+      mythmoderation.stafflogs.*: true
+      mythmoderation.flag.*: true
+      mythmoderation.automod.*: true
+      mythmoderation.template.*: true
+      mythmoderation.mass.*: true
+      mythmoderation.monitoring.*: true
+      mythmoderation.notify.*: true
+      mythmoderation.punish.*: true
+      mythmoderation.replay.*: true
+      mythmoderation.status.*: true
+      mythmoderation.staff: true
+      mythmoderation.admin: true
+      mythmoderation.admin.performance: true
+      mythmoderation.admin.throttle: true
+      mythmoderation.admin.security: true
+      mythmoderation.admin.ai: true
+      mythmoderation.admin.rules: true
+      mythmoderation.ai.*: true
+      mythmoderation.security: true
+      mythmoderation.security.lockdown: true
+      mythmoderation.security.tokens: true
+      mythmoderation.rules.manage: true
+      mythmoderation.rules.ai: true
+
+  mythmoderation.command.*:
+    description: Access to all MythModeration commands
+    default: op
+    children:
+      mythmoderation.ban: true
+      mythmoderation.tempban: true
+      mythmoderation.ipban: true
+      mythmoderation.mute: true
+      mythmoderation.tempmute: true
+      mythmoderation.ipmute: true
+      mythmoderation.warn: true
+      mythmoderation.kick: true
+      mythmoderation.unban: true
+      mythmoderation.unmute: true
+      mythmoderation.unwarn: true
+      mythmoderation.punish: true
+      mythmoderation.logs: true
+      mythmoderation.staffhistory: true
+      mythmoderation.checkban: true
+      mythmoderation.checkmute: true
+      mythmoderation.checkwarn: true
+      mythmoderation.banlist: true
+      mythmoderation.mutelist: true
+      mythmoderation.warnlist: true
+      mythmoderation.command.viewpunishment: true
+      mythmoderation.command.seen: true
+      mythmoderation.command.lastuuid: true
+      mythmoderation.command.staffchat: true
+      mythmoderation.command.watchlist: true
+      mythmoderation.command.fly: true
+      mythmoderation.command.fly.others: true
+      mythmoderation.command.broadcast: true
+      mythmoderation.command.invsee: true
+      mythmoderation.command.echest: true
+      mythmoderation.command.echest.others: true
+      mythmoderation.dupeip: true
+      mythmoderation.ipreport: true
+      mythmoderation.geoip: true
+      mythmoderation.log: true
+      mythmoderation.log.teleport: true
+      mythmoderation.cmdblacklist: true
+      mythmoderation.cmdunblacklist: true
+      mythmoderation.vanish: true
+      mythmoderation.vanish.others: true
+      mythmoderation.disguise: true
+      mythmoderation.lockdown: true
+      mythmoderation.prunehistory: true
+      mythmoderation.staffrollback: true
+      mythmoderation.reload: true
+      mythmoderation.rules: true
+
+  mythmoderation.bypass.*:
+    description: Bypass all restrictions
+    default: op
+    children:
+      mythmoderation.bypass.automod: true
+      mythmoderation.bypass.automod.nickname: true
+      mythmoderation.bypass.lockdown: true
+      mythmoderation.bypass.chatdisable: true
+      mythmoderation.bypass.chatslowmode: true
+      mythmoderation.bypass.clearchat: true
+      mythmoderation.bypass.mute: true
+      mythmoderation.bypass.afk: true
+      mythmoderation.bypass.slowmode: true
+      mythmoderation.bypass.raidprotection: true
+      mythmoderation.bypass.captcha: true
+
+  # Core Punishment Permissions
+  mythmoderation.ban:
+    description: Ban players
+    default: op
+
+  mythmoderation.mute:
+    description: Mute players
+    default: op
+
+  mythmoderation.warn:
+    description: Warn players
+    default: op
+
+  mythmoderation.kick:
+    description: Kick players
+    default: op
+
+  mythmoderation.tempban:
+    description: Temporarily ban players
+    default: op
+
+  mythmoderation.tempmute:
+    description: Temporarily mute players
+    default: op
+
+  mythmoderation.ipban:
+    description: IP ban players
+    default: op
+
+  mythmoderation.ipmute:
+    description: IP mute players
+    default: op
+
+  mythmoderation.ipwarn:
+    description: IP warn players
+    default: op
+
+  # Unpunishment Permissions
+  mythmoderation.unban:
+    description: Unban players
+    default: op
+
+  mythmoderation.unmute:
+    description: Unmute players
+    default: op
+
+  mythmoderation.unwarn:
+    description: Remove warnings
+    default: op
+
+  # ==================== FLAG PERMISSIONS ====================
+  mythmoderation.flag.*:
+    description: Use all punishment flags
+    default: op
+    children:
+      mythmoderation.flag.silent: true
+      mythmoderation.flag.extrasilent: true
+      mythmoderation.flag.public: true
+      mythmoderation.flag.global: true
+      mythmoderation.flag.hidden: true
+      mythmoderation.flag.skip: true
+
+  mythmoderation.flag.silent:
+    description: Use -s flag for silent punishments
+    default: op
+
+  mythmoderation.flag.extrasilent:
+    description: Use -es flag for extra silent punishments
+    default: op
+
+  mythmoderation.flag.public:
+    description: Use -p flag for public announcements
+    default: op
+
+  mythmoderation.flag.global:
+    description: Use -g flag for global (cross-server) punishments
+    default: op
+
+  mythmoderation.flag.hidden:
+    description: Use -h flag to hide from punishment lists
+    default: op
+
+  mythmoderation.flag.skip:
+    description: Use -skip flag to skip confirmation
+    default: op
+
+  # ==================== PUNISHMENT MODIFIER PERMISSIONS ====================
+  mythmoderation.punish.delete:
+    description: Delete punishments from database and player history
+    default: op
+
+  mythmoderation.punish.modify:
+    description: Edit punishments via case ID
+    default: op
+
+  # ==================== AUTOMOD PERMISSIONS ====================
+  mythmoderation.automod.*:
+    description: Full access to automod system
+    default: op
+    children:
+      mythmoderation.automod.view: true
+      mythmoderation.automod.edit: true
+      mythmoderation.automod.create: true
+      mythmoderation.automod.delete: true
+
+  mythmoderation.automod.view:
+    description: View automod configuration
+    default: op
+
+  mythmoderation.automod.edit:
+    description: Configure automod rules
+    default: op
+
+  mythmoderation.automod.create:
+    description: Create new automod rules
+    default: op
+
+  mythmoderation.automod.delete:
+    description: Delete automod rules
+    default: op
+
+  # Check Permissions
+  mythmoderation.check:
+    description: Check comprehensive player information
+    default: op
+
+  mythmoderation.check.ip:
+    description: View IP addresses in check command
+    default: op
+
+  mythmoderation.checkban:
+    description: Check if players are banned
+    default: op
+
+  mythmoderation.checkmute:
+    description: Check if players are muted
+    default: op
+
+  mythmoderation.checkwarn:
+    description: Check player warnings
+    default: op
+
+  # Activity Log Permissions
+  mythmoderation.logs:
+    description: View punishment history and activity logs
+    default: op
+
+  mythmoderation.staffhistory:
+    description: View staff action history
+    default: op
+
+  mythmoderation.warnings:
+    description: View active warnings
+    default: true
+
+  mythmoderation.banlist:
+    description: View ban list
+    default: op
+
+  mythmoderation.mutelist:
+    description: View mute list
+    default: op
+
+  mythmoderation.warnlist:
+    description: View warning list
+    default: op
+
+  mythmoderation.command.viewpunishment:
+    description: View detailed punishment information by case ID
+    default: op
+
+  # Account & IP Permissions
+  mythmoderation.dupeip:
+    description: Check for alt accounts
+    default: op
+
+  mythmoderation.iphistory:
+    description: View IP history (sensitive)
+    default: op
+
+  mythmoderation.ipreport:
+    description: View duplicate IP report
+    default: op
+
+  mythmoderation.geoip:
+    description: View GeoIP information
+    default: op
+
+  mythmoderation.lastuuid:
+    description: View player UUIDs
+    default: op
+
+  mythmoderation.namehistory:
+    description: View name history
+    default: op
+
+  # Admin Permissions
+  mythmoderation.lockdown:
+    description: Use lockdown command
+    default: op
+
+  mythmoderation.lockdown.bypass:
+    description: Bypass lockdown restrictions
+    default: op
+
+  mythmoderation.prunehistory:
+    description: Prune punishment history
+    default: op
+
+  mythmoderation.staffrollback:
+    description: Rollback staff actions
+    default: op
+
+  # MythModeration Subcommand Permissions
+  mythmoderation.allow:
+    description: Manage allowed users list
+    default: op
+
+  mythmoderation.unlink:
+    description: Unlink IP associations
+    default: op
+
+  mythmoderation.reload:
+    description: Reload configurations
+    default: op
+
+  mythmoderation.info:
+    description: View database information
+    default: op
+
+  mythmoderation.servers:
+    description: View connected servers
+    default: op
+
+  mythmoderation.reveal:
+    description: Reveal randomized punishment IDs
+    default: op
+
+  mythmoderation.broadcast:
+    description: Broadcast messages network-wide
+    default: op
+
+  mythmoderation.timezone:
+    description: Manage timezone settings
+    default: op
+
+  mythmoderation.reset-templates:
+    description: Reset template progression
+    default: op
+
+  mythmoderation.punish:
+    description: Open punishment GUI
+    default: op
+
+  mythmoderation.modlog:
+    description: View moderation logs
+    default: op
+
+  mythmoderation.staffchat:
+    description: Use staff chat
+    default: op
+
+  mythmoderation.staffhelp:
+    description: Request staff help
+    default: true
+
+  mythmoderation.vanish:
+    description: Toggle vanish for yourself
+    default: op
+
+  mythmoderation.vanish.others:
+    description: Toggle vanish for other players
+    default: op
+
+  mythmoderation.vanish.level.*:
+    description: Vanish level permissions (mythmoderation.vanish.level.1, etc.)
+    default: false
+
+  mythmoderation.vanish.see.level.*:
+    description: See vanished players up to a specific level
+    default: false
+
+  mythmoderation.vanish.pickup:
+    description: Allow picking up items while vanished
+    default: false
+
+  mythmoderation.vanish.chat:
+    description: Allow chatting while vanished
+    default: false
+
+  mythmoderation.vanish.place:
+    description: Allow placing blocks while vanished
+    default: false
+
+  mythmoderation.vanish.break:
+    description: Allow breaking blocks while vanished
+    default: false
+
+  mythmoderation.vanish.attack:
+    description: Allow attacking entities while vanished
+    default: false
+
+  mythmoderation.vanish.mobattack:
+    description: Allow being attacked by mobs while vanished
+    default: false
+
+  mythmoderation.vanish.flight:
+    description: Enable flight when vanishing
+    default: op
+
+  mythmoderation.vanish.keepfly:
+    description: Keep flight enabled after unvanishing
+    default: op
+
+  mythmoderation.vanish.spectator:
+    description: Allow double-sneak spectator mode toggle
+    default: op
+
+  mythmoderation.disguise:
+    description: Use disguise command
+    default: op
+
+  mythmoderation.disguise.rank.*:
+    description: Disguise as any rank
+    default: false
+
+  mythmoderation.rules:
+    description: View server rules
+    default: true
+
+  mythmoderation.cmdblacklist:
+    description: Blacklist commands for players
+    default: op
+
+  mythmoderation.cmdunblacklist:
+    description: Remove command blacklists
+    default: op
+
+  mythmoderation.cmdhistory:
+    description: View command history
+    default: op
+
+  mythmoderation.log:
+    description: View player activity logs
+    default: op
+
+  mythmoderation.log.view:
+    description: View player activity logs (alias)
+    default: op
+
+  mythmoderation.log.teleport:
+    description: Teleport to sign locations from activity log
+    default: op
+
+  mythmoderation.log.automod:
+    description: View automod trigger history
+    default: op
+
+  mythmoderation.log.nicknames:
+    description: View nickname change history
+    default: op
+
+  # ==================== INFO PERMISSIONS ====================
+  mythmoderation.info.*:
+    description: View all player information
+    default: op
+    children:
+      mythmoderation.info.ip: true
+      mythmoderation.info.uuid: true
+      mythmoderation.info.nick: true
+      mythmoderation.info.joindate: true
+      mythmoderation.info.time: true
+      mythmoderation.info.namehistory: true
+
+  mythmoderation.info.ip:
+    description: View player IP address
+    default: op
+
+  mythmoderation.info.uuid:
+    description: View player UUID
+    default: op
+
+  mythmoderation.info.nick:
+    description: View current nickname of a player
+    default: op
+
+  mythmoderation.info.joindate:
+    description: View when the player first joined
+    default: op
+
+  mythmoderation.info.time:
+    description: View how long the player has been online/offline
+    default: op
+
+  mythmoderation.info.namehistory:
+    description: View previous usernames for a player
+    default: op
+
+  # ==================== ACTIVITY LOG PERMISSIONS ====================
+  mythmoderation.logs.*:
+    description: View all activity logs and punishment history
+    default: op
+    children:
+      mythmoderation.logs.warns: true
+      mythmoderation.logs.kicks: true
+      mythmoderation.logs.bans: true
+      mythmoderation.logs.mutes: true
+      mythmoderation.logs.pardons: true
+      mythmoderation.logs.nick: true
+      mythmoderation.logs.automod: true
+      mythmoderation.logs.commands: true
+      mythmoderation.logs.chat: true
+      mythmoderation.logs.sessions: true
+
+  mythmoderation.logs.warns:
+    description: View warning logs for a player
+    default: op
+
+  mythmoderation.logs.kicks:
+    description: View kick logs for a player
+    default: op
+
+  mythmoderation.logs.bans:
+    description: View ban logs for a player
+    default: op
+
+  mythmoderation.logs.mutes:
+    description: View mute logs for a player
+    default: op
+
+  mythmoderation.logs.pardons:
+    description: View pardon logs for a player
+    default: op
+
+  mythmoderation.logs.nick:
+    description: View nickname change logs for a player
+    default: op
+
+  mythmoderation.logs.automod:
+    description: View automod flag logs for a player
+    default: op
+
+  mythmoderation.logs.commands:
+    description: View command execution logs for a player
+    default: op
+
+  mythmoderation.logs.chat:
+    description: View chat message logs for a player
+    default: op
+
+  mythmoderation.logs.sessions:
+    description: View session logs (join/leave activity) for a player
+    default: op
+
+  # ==================== WATCHLIST LOG PERMISSIONS ====================
+  mythmoderation.logs.watchlist.*:
+    description: View all watchlist player activity logs
+    default: op
+    children:
+      mythmoderation.logs.watchlist.warns: true
+      mythmoderation.logs.watchlist.kicks: true
+      mythmoderation.logs.watchlist.bans: true
+      mythmoderation.logs.watchlist.mutes: true
+      mythmoderation.logs.watchlist.automod: true
+      mythmoderation.logs.watchlist.commands: true
+      mythmoderation.logs.watchlist.chat: true
+
+  mythmoderation.logs.watchlist.warns:
+    description: View watchlist player warning logs
+    default: op
+
+  mythmoderation.logs.watchlist.kicks:
+    description: View watchlist player kick logs
+    default: op
+
+  mythmoderation.logs.watchlist.bans:
+    description: View watchlist player ban logs
+    default: op
+
+  mythmoderation.logs.watchlist.mutes:
+    description: View watchlist player mute logs
+    default: op
+
+  mythmoderation.logs.watchlist.automod:
+    description: View watchlist player automod logs
+    default: op
+
+  mythmoderation.logs.watchlist.commands:
+    description: View watchlist player command logs
+    default: op
+
+  mythmoderation.logs.watchlist.chat:
+    description: View watchlist player chat logs
+    default: op
+
+  # ==================== STAFF AUDIT LOG PERMISSIONS ====================
+  mythmoderation.stafflogs.*:
+    description: View all staff action audit logs
+    default: op
+    children:
+      mythmoderation.stafflogs.automod: true
+      mythmoderation.stafflogs.templates: true
+      mythmoderation.stafflogs.config: true
+      mythmoderation.stafflogs.punishments: true
+      mythmoderation.stafflogs.permissions: true
+      mythmoderation.stafflogs.webpanel: true
+      mythmoderation.stafflogs.commands: true
+      mythmoderation.stafflogs.export: true
+
+  mythmoderation.stafflogs.automod:
+    description: View automod rule creation/modification/deletion logs
+    default: op
+
+  mythmoderation.stafflogs.templates:
+    description: View punishment template creation/modification/deletion logs
+    default: op
+
+  mythmoderation.stafflogs.config:
+    description: View server configuration change logs
+    default: op
+
+  mythmoderation.stafflogs.punishments:
+    description: View staff punishment action logs
+    default: op
+
+  mythmoderation.stafflogs.permissions:
+    description: View rank and permission change logs
+    default: op
+
+  mythmoderation.stafflogs.webpanel:
+    description: View web panel administrative action logs
+    default: op
+
+  mythmoderation.stafflogs.commands:
+    description: View staff admin command execution logs
+    default: op
+
+  mythmoderation.stafflogs.export:
+    description: Export audit logs to file
+    default: op
+
+  # ==================== COMMAND PERMISSIONS ====================
+  mythmoderation.command.seen:
+    description: Use /seen command and view player info
+    default: op
+
+  mythmoderation.command.lastuuid:
+    description: Display player's UUID
+    default: op
+
+  mythmoderation.command.viewpunishment:
+    description: View detailed punishment info by case ID
+    default: op
+
+  mythmoderation.command.staffchat:
+    description: Send messages to staff chat
+    default: op
+
+  mythmoderation.command.watchlist:
+    description: Manage watchlist of suspicious players
+    default: op
+    children:
+      mythmoderation.watchlist.add: true
+      mythmoderation.watchlist.remove: true
+
+  mythmoderation.command.fly:
+    description: Toggle flight mode
+    default: op
+
+  mythmoderation.command.fly.others:
+    description: Toggle flight for other players
+    default: op
+
+  mythmoderation.command.broadcast:
+    description: Send server broadcast
+    default: op
+
+  mythmoderation.command.invsee:
+    description: View player inventory
+    default: op
+
+  mythmoderation.command.echest:
+    description: View player ender chest
+    default: op
+
+  mythmoderation.command.echest.others:
+    description: View other player ender chests
+    default: op
+
+  mythmoderation.exempt.invsee:
+    description: Exempt from /invsee
+    default: false
+
+  mythmoderation.exempt.echest:
+    description: Exempt from /echest
+    default: false
+
+  mythmoderation.exempt.bypass:
+    description: Bypass exemptions
+    default: op
+
+  # ==================== WATCHLIST PERMISSIONS ====================
+  mythmoderation.watchlist.add:
+    description: Add players to watchlist
+    default: op
+
+  mythmoderation.watchlist.remove:
+    description: Remove players from watchlist
+    default: op
+
+  # ==================== BYPASS PERMISSIONS ====================
+  mythmoderation.bypass.automod:
+    description: Bypass all automod flags
+    default: op
+
+  mythmoderation.bypass.lockdown:
+    description: Bypass server lockdown
+    default: op
+
+  mythmoderation.bypass.chatdisable:
+    description: Bypass chat disable
+    default: op
+
+  mythmoderation.bypass.chatslowmode:
+    description: Bypass chat slowmode
+    default: op
+
+  mythmoderation.bypass.mute:
+    description: Bypass mute restrictions
+    default: false
+
+  mythmoderation.bypass.afk:
+    description: Bypass AFK detection
+    default: op
+
+  # ==================== ALERT PERMISSIONS ====================
+  mythmoderation.alerts.*:
+    description: See all alerts and notifications
+    default: op
+    children:
+      mythmoderation.alerts.punishments: true
+      mythmoderation.alerts.automod: true
+      mythmoderation.alerts.anticheat: true
+      mythmoderation.alerts.staffchat: true
+      mythmoderation.alerts.silent: true
+      mythmoderation.alerts.joinleave: true
+      mythmoderation.alerts.watchlist: true
+      mythmoderation.alerts.lag: true
+      mythmoderation.alerts.nickname: true
+      mythmoderation.alerts.commands: true
+      mythmoderation.alerts.ban: true
+      mythmoderation.alerts.kick: true
+      mythmoderation.alerts.mute: true
+      mythmoderation.alerts.warn: true
+      mythmoderation.alerts.pardon: true
+
+  mythmoderation.alerts.punishments:
+    description: See punishment broadcasts
+    default: op
+
+  mythmoderation.alerts.automod:
+    description: See automod trigger alerts
+    default: op
+
+  mythmoderation.alerts.anticheat:
+    description: See anticheat alerts
+    default: op
+
+  mythmoderation.alerts.staffchat:
+    description: See staff chat messages
+    default: op
+
+  mythmoderation.alerts.silent:
+    description: See silent punishment notifications
+    default: op
+
+  mythmoderation.alerts.joinleave:
+    description: See player join/leave alerts
+    default: op
+
+  mythmoderation.alerts.watchlist:
+    description: See watchlist player alerts
+    default: op
+
+  mythmoderation.alerts.lag:
+    description: See server lag alerts
+    default: op
+
+  mythmoderation.alerts.nickname:
+    description: See nickname change alerts
+    default: op
+
+  mythmoderation.alerts.commands:
+    description: See command execution alerts
+    default: op
+
+  # ==================== PLUGIN ADMINISTRATION ====================
+  mythmoderation.reload:
+    description: Reload the plugin configuration
+    default: op
+
+  # ==================== STAFF PERMISSIONS ====================
+  mythmoderation.staff:
+    description: General staff permission - view online staff, use /myths commands
+    default: op
+
+  # ==================== TEMPLATE PERMISSIONS ====================
+  mythmoderation.template.*:
+    description: Full access to punishment templates
+    default: op
+    children:
+      mythmoderation.template.create: true
+      mythmoderation.template.edit: true
+      mythmoderation.template.delete: true
+
+  mythmoderation.template.create:
+    description: Create punishment templates
+    default: op
+
+  mythmoderation.template.edit:
+    description: Edit punishment templates
+    default: op
+
+  mythmoderation.template.delete:
+    description: Delete punishment templates
+    default: op
+
+  # ==================== MASS PUNISHMENT PERMISSIONS ====================
+  mythmoderation.mass.*:
+    description: Full access to mass punishments
+    default: op
+    children:
+      mythmoderation.masswarn: true
+      mythmoderation.massmute: true
+      mythmoderation.masskick: true
+      mythmoderation.massban: true
+      mythmoderation.massunwarn: true
+      mythmoderation.massunmute: true
+      mythmoderation.massunban: true
+
+  mythmoderation.masswarn:
+    description: Warn multiple players at once
+    default: op
+
+  mythmoderation.massmute:
+    description: Mute multiple players at once
+    default: op
+
+  mythmoderation.masskick:
+    description: Kick multiple players at once
+    default: op
+
+  mythmoderation.massban:
+    description: Ban multiple players at once
+    default: op
+
+  mythmoderation.massunwarn:
+    description: Remove mass warnings by case ID
+    default: op
+
+  mythmoderation.massunmute:
+    description: Remove mass mutes by case ID
+    default: op
+
+  mythmoderation.massunban:
+    description: Remove mass bans by case ID
+    default: op
+
+  # ==================== SERVER MONITORING PERMISSIONS ====================
+  mythmoderation.monitoring.*:
+    description: Full access to server monitoring system
+    default: op
+    children:
+      mythmoderation.monitoring.view.*: true
+      mythmoderation.monitoring.configure.*: true
+
+  mythmoderation.monitoring.view.*:
+    description: View all monitoring tabs
+    default: op
+    children:
+      mythmoderation.monitoring.view.health: true
+      mythmoderation.monitoring.view.alerts: true
+      mythmoderation.monitoring.view.resources: true
+      mythmoderation.monitoring.view.diagnostics: true
+
+  mythmoderation.monitoring.view.health:
+    description: View Server Health tab (TPS, memory, CPU, health score)
+    default: op
+
+  mythmoderation.monitoring.view.alerts:
+    description: View Performance Alerts tab (lag detection history)
+    default: op
+
+  mythmoderation.monitoring.view.resources:
+    description: View Resource Monitor tab (entities, chunks breakdown)
+    default: op
+
+  mythmoderation.monitoring.view.diagnostics:
+    description: View Diagnostics tab (Spark integration, JVM info)
+    default: op
+
+  mythmoderation.monitoring.configure.*:
+    description: Configure all monitoring settings
+    default: op
+    children:
+      mythmoderation.monitoring.configure.health: true
+      mythmoderation.monitoring.configure.alerts: true
+      mythmoderation.monitoring.configure.resources: true
+      mythmoderation.monitoring.configure.diagnostics: true
+
+  mythmoderation.monitoring.configure.health:
+    description: Configure health score weights and thresholds
+    default: op
+
+  mythmoderation.monitoring.configure.alerts:
+    description: Configure alert thresholds (TPS, memory, CPU levels)
+    default: op
+
+  mythmoderation.monitoring.configure.resources:
+    description: Configure resource monitoring settings
+    default: op
+
+  mythmoderation.monitoring.configure.diagnostics:
+    description: Run Spark commands (profile, heap dump, GC)
+    default: op
+
+  # ==================== WEB PANEL (PROTECTED) ====================
+  mythmoderation.webpanel:
+    description: Access to the web panel (protected - must be explicitly granted)
+    default: op
+
+  # ==================== ADMIN PERMISSIONS ====================
+  mythmoderation.admin.permissions:
+    description: Manage ranks and permissions via web panel
+    default: op
+
+  # ==================== STAFF WEIGHT SYSTEM ====================
+  mythmoderation.weight.*:
+    description: Staff weight for rank hierarchy (mythmoderation.weight.1, mythmoderation.weight.50, etc.)
+    default: false
+
+  # ==================== SERVER STATUS PERMISSIONS ====================
+  mythmoderation.status.*:
+    description: Full access to server status page
+    default: op
+    children:
+      mythmoderation.status.view: true
+      mythmoderation.status.restart: true
+      mythmoderation.status.reload: true
+      mythmoderation.status.broadcast: true
+
+  mythmoderation.status.view:
+    description: View server status (TPS, memory, players, uptime)
+    default: op
+
+  mythmoderation.status.restart:
+    description: Restart the server from web panel
+    default: op
+
+  mythmoderation.status.reload:
+    description: Reload plugins from web panel
+    default: op
+
+  mythmoderation.status.broadcast:
+    description: Send broadcasts from web panel
+    default: op
+
+  # ==================== REPLAY PERMISSIONS ====================
+  mythmoderation.replay.*:
+    description: Full access to replay system
+    default: op
+    children:
+      mythmoderation.replay.view: true
+      mythmoderation.replay.manage: true
+
+  mythmoderation.replay.view:
+    description: View replay recordings
+    default: op
+
+  mythmoderation.replay.manage:
+    description: Start, stop, and delete replays
+    default: op
+
+  # ==================== PUNISHMENT GUI PERMISSIONS ====================
+  mythmoderation.punish.*:
+    description: Full access to punishment GUI
+    default: op
+    children:
+      mythmoderation.punish.ban: true
+      mythmoderation.punish.mute: true
+      mythmoderation.punish.warn: true
+      mythmoderation.punish.kick: true
+      mythmoderation.punish.delete: true
+      mythmoderation.punish.modify: true
+
+  mythmoderation.punish.ban:
+    description: Ban players from punishment GUI
+    default: op
+
+  mythmoderation.punish.mute:
+    description: Mute players from punishment GUI
+    default: op
+
+  mythmoderation.punish.warn:
+    description: Warn players from punishment GUI
+    default: op
+
+  mythmoderation.punish.kick:
+    description: Kick players from punishment GUI
+    default: op
+
+  # ==================== NOTIFY PERMISSIONS ====================
+  mythmoderation.notify.*:
+    description: Receive all staff notifications
+    default: op
+    children:
+      mythmoderation.notify.punishments: true
+      mythmoderation.notify.automod: true
+      mythmoderation.notify.anticheat: true
+      mythmoderation.notify.staffchat: true
+      mythmoderation.notify.broadcast: true
+      mythmoderation.notify.joinleave: true
+      mythmoderation.notify.lockdown: true
+      mythmoderation.notify.afk: true
+      mythmoderation.notify.status: true
+      mythmoderation.notify.pm: true
+      mythmoderation.notify.staffrollback: true
+      mythmoderation.notify.throttle: true
+      mythmoderation.notify.raid: true
+      mythmoderation.notify.memory: true
+      mythmoderation.notify.aimod: true
+
+  mythmoderation.notify.punishments:
+    description: Receive punishment notifications
+    default: op
+
+  mythmoderation.notify.automod:
+    description: Receive automod trigger notifications
+    default: op
+
+  mythmoderation.notify.anticheat:
+    description: Receive anticheat violation notifications
+    default: op
+
+  mythmoderation.notify.staffchat:
+    description: Receive staff chat messages
+    default: op
+
+  mythmoderation.notify.broadcast:
+    description: Receive broadcast notifications
+    default: op
+
+  mythmoderation.notify.joinleave:
+    description: Receive player join/leave notifications
+    default: op
+
+  mythmoderation.notify.lockdown:
+    description: Receive lockdown status notifications
+    default: op
+
+  mythmoderation.notify.afk:
+    description: Receive AFK warnings
+    default: op
+
+  mythmoderation.notify.status:
+    description: Receive server status updates
+    default: op
+
+  mythmoderation.notify.pm:
+    description: Receive private messages
+    default: op
+
+  mythmoderation.notify.staffrollback:
+    description: Receive staff rollback notifications
+    default: op
+
+  # ==================== STAFF TOOLS ====================
+  mythmoderation.staffmode:
+    description: Toggle staff mode
+    default: op
+
+  mythmoderation.staff.inspect:
+    description: Inspect player inventories (read-only)
+    default: op
+
+  mythmoderation.staff.inspect.modify:
+    description: Modify player inventories through inspection GUI
+    default: op
+
+  # ==================== DEBUG PERMISSIONS ====================
+  mythmoderation.admin.debug:
+    description: Use /myths debug to view player permission reports
+    default: op
+
+  mythmoderation.admin.debug.simulate:
+    description: Use /myths debug simulate to simulate player permission access
+    default: op
+
+  # ==================== INDIVIDUAL ALERT PERMISSIONS ====================
+  mythmoderation.alerts.ban:
+    description: See ban-specific alerts
+    default: op
+
+  mythmoderation.alerts.kick:
+    description: See kick-specific alerts
+    default: op
+
+  mythmoderation.alerts.mute:
+    description: See mute-specific alerts
+    default: op
+
+  mythmoderation.alerts.warn:
+    description: See warn-specific alerts
+    default: op
+
+  mythmoderation.alerts.pardon:
+    description: See pardon/unban/unmute alerts
+    default: op
+
+  # ==================== ADDITIONAL BYPASS PERMISSIONS ====================
+  mythmoderation.bypass.automod.nickname:
+    description: Bypass nickname automod checks
+    default: op
+
+  mythmoderation.bypass.clearchat:
+    description: Not affected by /clearchat
+    default: op
+
+  mythmoderation.bypass.slowmode:
+    description: Bypass chat slowmode
+    default: op
+
+  # ==================== PERFORMANCE & SERVER MANAGEMENT ====================
+  mythmoderation.admin.performance:
+    description: Access Performance tab and modify server performance settings
+    default: op
+
+  mythmoderation.admin.throttle:
+    description: Manual TPS throttle engage/disengage
+    default: op
+
+  mythmoderation.admin.security:
+    description: Access Security tab and manage raid protection
+    default: op
+
+  mythmoderation.admin.ai:
+    description: Access AI Moderation tab and configure AI settings
+    default: op
+
+  mythmoderation.admin.rules:
+    description: Manage server rules and generate AI descriptions
+    default: op
+
+  # ==================== NOTIFICATION PERMISSIONS (NEW) ====================
+  mythmoderation.notify.throttle:
+    description: Receive TPS throttle engage/disengage notifications
+    default: op
+
+  mythmoderation.notify.raid:
+    description: Receive raid detection and protection alerts
+    default: op
+
+  mythmoderation.notify.memory:
+    description: Receive memory pressure alerts
+    default: op
+
+  mythmoderation.notify.aimod:
+    description: Receive AI moderation flag notifications
+    default: op
+
+  # ==================== BYPASS PERMISSIONS (NEW) ====================
+  mythmoderation.bypass.raidprotection:
+    description: Bypass raid protection checks on join
+    default: op
+
+  mythmoderation.bypass.captcha:
+    description: Bypass CAPTCHA verification on join
+    default: op
+
+  # ==================== AI MODERATION PERMISSIONS ====================
+  mythmoderation.ai.*:
+    description: Full access to AI moderation features
+    default: op
+    children:
+      mythmoderation.ai.manage: true
+      mythmoderation.ai.bypass: true
+      mythmoderation.ai.analytics: true
+      mythmoderation.ai.review: true
+      mythmoderation.ai.sandbox: true
+      mythmoderation.ai.skin: true
+
+  mythmoderation.ai.manage:
+    description: Configure AI moderation settings, presets, and escalation
+    default: op
+
+  mythmoderation.ai.bypass:
+    description: Bypass AI moderation checks on all content
+    default: false
+
+  mythmoderation.ai.analytics:
+    description: View AI moderation analytics, risk scores, and reports
+    default: op
+
+  mythmoderation.ai.review:
+    description: Access the AI review queue (approve, dismiss, undo)
+    default: op
+
+  mythmoderation.ai.sandbox:
+    description: Use AI sandbox testing and dry-run mode
+    default: op
+
+  mythmoderation.ai.skin:
+    description: Manage skin scanning settings and view flagged skins
+    default: op
+
+  # ==================== SECURITY PERMISSIONS ====================
+  mythmoderation.security:
+    description: Access security settings GUI (/myths security)
+    default: op
+
+  mythmoderation.security.lockdown:
+    description: Toggle emergency lockdown mode
+    default: op
+
+  mythmoderation.security.tokens:
+    description: Manage and revoke web panel tokens
+    default: op
+
+  # ==================== RULES MANAGEMENT PERMISSIONS ====================
+  mythmoderation.rules.manage:
+    description: Edit, create, and delete server rules (/myths rules)
+    default: op
+
+  mythmoderation.rules.ai:
+    description: Generate AI descriptions for rules
+    default: op

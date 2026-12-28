@@ -1,0 +1,9 @@
+cooldown-seconds: 60
+evidence-required: false
+open-on-create: true
+statuses:
+  - OPEN
+  - CLAIMED
+  - UNDER_REVIEW
+  - RESOLVED
+  - DISMISSED

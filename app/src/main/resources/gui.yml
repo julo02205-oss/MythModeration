@@ -1,0 +1,21 @@
+main:
+  title: "<dark_gray>MythModeration"
+  rows: 6
+player-management:
+  title: "<dark_gray>Manage <player>"
+  rows: 6
+  materials:
+    player-head: PLAYER_HEAD
+    ban: REDSTONE_BLOCK
+    tempban: ORANGE_CONCRETE
+    mute: BOOK
+    tempmute: WRITABLE_BOOK
+    kick: IRON_SWORD
+    warn: YELLOW_WOOL
+    freeze: PACKED_ICE
+    inventory: CHEST
+    enderchest: ENDER_CHEST
+    history: PAPER
+pagination:
+  previous: ARROW
+  next: ARROW

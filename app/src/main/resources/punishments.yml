@@ -1,0 +1,11 @@
+automation:
+  enabled: false
+  expiration-window-days: 30
+  categories:
+    chat:
+      tiers:
+        - { offense: 1, action: WARN, duration: "0", reason: "Warning" }
+        - { offense: 2, action: TEMPMUTE, duration: "1h", reason: "Repeated chat violation" }
+        - { offense: 3, action: TEMPMUTE, duration: "24h", reason: "Repeated chat violation" }
+        - { offense: 4, action: TEMPBAN, duration: "7d", reason: "Serious repeated violation" }
+        - { offense: 5, action: BAN, duration: "permanent", reason: "Final escalation" }

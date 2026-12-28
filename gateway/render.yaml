@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: mythmoderation-gateway
+    runtime: node
+    env: node
+    region: oregon
+    plan: free
+    buildCommand: npm install
+    startCommand: node gateway.js
+    envVars:
+      - key: PORT
+        value: 3000
+      - key: ADMIN_DEV_KEY
+        sync: false
+      - key: NODE_ENV
+        value: production
+      - key: GATEWAY_URL
+        value: https://gateway.mythmoderation.net

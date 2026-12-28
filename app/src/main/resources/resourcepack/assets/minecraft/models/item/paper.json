@@ -1,0 +1,152 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minecraft:item/paper"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 100000
+      },
+      "model": "mythmoderation:item/mythmoderation_logo"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 100001
+      },
+      "model": "mythmoderation:item/shield_blue"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 100002
+      },
+      "model": "mythmoderation:item/shield_green"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 100003
+      },
+      "model": "mythmoderation:item/shield_red"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 100004
+      },
+      "model": "mythmoderation:item/sword"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 100005
+      },
+      "model": "mythmoderation:item/gavel"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 100006
+      },
+      "model": "mythmoderation:item/bell"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 100007
+      },
+      "model": "mythmoderation:item/scroll"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 100008
+      },
+      "model": "mythmoderation:item/gear"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 100009
+      },
+      "model": "mythmoderation:item/eye"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 100010
+      },
+      "model": "mythmoderation:item/checkmark"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 100011
+      },
+      "model": "mythmoderation:item/x_mark"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 100012
+      },
+      "model": "mythmoderation:item/warning"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 100013
+      },
+      "model": "mythmoderation:item/lightning"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 100014
+      },
+      "model": "mythmoderation:item/user"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 100015
+      },
+      "model": "mythmoderation:item/staff"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 100016
+      },
+      "model": "mythmoderation:item/combat"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 100017
+      },
+      "model": "mythmoderation:item/movement"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 100018
+      },
+      "model": "mythmoderation:item/packet"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 100019
+      },
+      "model": "mythmoderation:item/world"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 100020
+      },
+      "model": "mythmoderation:item/misc"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 100021
+      },
+      "model": "mythmoderation:item/arrow_right"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 100022
+      },
+      "model": "mythmoderation:item/arrow_left"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 100023
+      },
+      "model": "mythmoderation:item/preset"
+    }
+  ]
+}

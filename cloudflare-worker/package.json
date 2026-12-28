@@ -1,0 +1,14 @@
+{
+  "name": "mythmoderation-license-api",
+  "version": "1.0.0",
+  "description": "Cloudflare Worker for MythModeration license validation",
+  "main": "license-api.js",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev",
+    "tail": "wrangler tail"
+  },
+  "keywords": ["mythmoderation", "license", "cloudflare-worker"],
+  "author": "MythModeration",
+  "license": "PROPRIETARY"
+}
