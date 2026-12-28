@@ -15,6 +15,7 @@ gateway/node_modules/
 *.sqlite3
 
 *.jar
+!gradle/wrapper/gradle-wrapper.jar
 *.pem
 *.p12
 *.jks
