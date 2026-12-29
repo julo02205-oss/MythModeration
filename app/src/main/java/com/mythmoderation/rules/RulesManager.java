@@ -30,6 +30,8 @@ public class RulesManager {
         // If no rules exist, create defaults
         if (rules.isEmpty()) {
             createDefaultRules();
+        } else if (hasLegacyDefaultRules()) {
+            replaceLegacyDefaultRules();
         }
     }
 
@@ -120,14 +122,71 @@ public class RulesManager {
 
     private void createDefaultRules() {
         List<Rule> defaults = List.of(
-            new Rule(1, "Be Respectful", "Treat all players with respect. No harassment, bullying, or discrimination.", "General"),
-            new Rule(2, "No Cheating", "Using hacks, mods, or exploits that give unfair advantages is prohibited.", "Gameplay"),
-            new Rule(3, "No Griefing", "Do not destroy or damage other players' builds without permission.", "Gameplay"),
-            new Rule(4, "No Spam", "Avoid excessive messages, caps, or advertising in chat.", "Chat"),
-            new Rule(5, "Listen to Staff", "Follow instructions from moderators and admins.", "General"),
-            new Rule(6, "No Inappropriate Content", "Keep content family-friendly. No NSFW or offensive material.", "Chat"),
-            new Rule(7, "English in Global Chat", "Use English in global chat. Other languages in private messages.", "Chat"),
-            new Rule(8, "Report Issues", "Report bugs, exploits, or rule breakers to staff.", "General")
+            new Rule(1, "Server Rules & Enforcement", """
+                Rules apply to all platforms, including In-Game, Discord, Forums, Signs, Books, Items, Skins, Builds, and Usernames.
+                All rules are enforced under PG-13 standards, not PG.
+                Rules are interpreted and enforced at Staff discretion.
+                Claiming ignorance, intent, permission, friendship, or technicality is not a valid defense.
+                Severe violations may result in immediate permanent punishment without appeal.
+                Discord TOS applies to the Discord Server.
+                """.stripIndent().trim(), "General"),
+            new Rule(2, "Language & Content", """
+                All content must remain PG-13 appropriate.
+                Prohibited: slurs, hate speech, discriminatory or derogatory terms; threats, glorification of death, self-harm, or extreme violence; sexual, fetish, or explicit content; political, religious, or extremist advocacy; obscene, vulgar, or sexually suggestive references.
+                Attempts to bypass through spacing, symbols, abbreviations, phonetics, partial censoring, or implication are prohibited.
+                Applies to usernames, skins, capes, signs, books, item names, lore, builds, and cosmetics.
+                """.stripIndent().trim(), "General"),
+            new Rule(3, "Chat Conduct & Spam", """
+                Spam includes repeated messages, symbols, characters, emojis, or copy-pasted text; excessive capitalization or character stretching; non-English messages intended to disrupt or bypass moderation; repeated death messages, RIP notices, or baiting; and flooding chat with trade requests, jokes, or commands.
+                Staff determine what constitutes spam. If your message negatively affects chat readability or experience, it may be punished.
+                """.stripIndent().trim(), "Chat"),
+            new Rule(4, "External Content & Intellectual Property", """
+                Players may not post, display, distribute, or reference external content, including advertisements, URLs, QR codes, server IPs, social media, products, services, political, religious, or adult content.
+                Copyrighted material is not permitted, even if you claim ownership, have permission, it is publicly available, non-commercial, or credited.
+                Staff do not verify permissions or licenses. If it resembles copyrighted material, it may be removed or punished.
+                """.stripIndent().trim(), "General"),
+            new Rule(5, "Trading & Economy", """
+                Scamming includes false promises, misleading pricing, item swapping, exploiting mechanics, latency, or trust, and claiming misunderstanding after completion.
+                All trades are final unless reversed by Staff.
+                """.stripIndent().trim(), "General"),
+            new Rule(6, "Unfair Gameplay & Modifications", """
+                Any modification, client, tool, method, behavior, exploit, glitch, or abuse that provides any advantage beyond unmodified vanilla Minecraft is prohibited, regardless of intent, awareness, accessibility, or availability.
+                Disallowed: hacked or modified clients; X-ray, tracers, ore-finding, or visibility features; mods, shaders, texture packs, or settings used to bypass intended visibility; auto-clickers, macros, scripts, bots, or automation; AFK machines or unattended progress methods; exploits, glitches, bugs, or unintended mechanics; and attempting to test, reproduce, or demonstrate exploits or glitches.
+                Any discovered bug, glitch, or exploit must be stopped immediately and reported to Staff. Continued use or benefit is punishable.
+                """.stripIndent().trim(), "Gameplay"),
+            new Rule(7, "Traps, Teleports & Forced Damage", """
+                Players may not create any situation that causes unavoidable harm, death, or loss at warps, teleports, spawn, markets, or public access points.
+                Indirect methods such as fluids, entities, pistons, physics, and timing traps are included.
+                """.stripIndent().trim(), "Gameplay"),
+            new Rule(8, "Harassment, Targeting & Privacy", """
+                Harassment includes repeated or targeted behavior that negatively impacts another player, including following, targeting, provoking, or continuing interaction after being told to stop.
+                Bounties, PvP eligibility, or outlaw status do not override this rule.
+                Players may not share, request, hint at, or investigate personal or private information.
+                Staff may act without screenshots if behavior is observed or verified through logs.
+                """.stripIndent().trim(), "General"),
+            new Rule(9, "Staff Interaction", """
+                Staff are to be treated with respect and neutrality.
+                Players may not ask Staff for favors, items, immunity, or exceptions, persistently argue moderation decisions, or DM, ping, or contact Staff outside approved support channels.
+                Exceptions: emergency issues, official tickets, and pre-existing conversations initiated by Staff.
+                Friendship with Staff does not grant privileges or permit private moderation discussions.
+                """.stripIndent().trim(), "General"),
+            new Rule(10, "Griefing & Environmental Abuse", """
+                Griefing includes unauthorized alteration of land, structures, or environments, including adjacent or bordering chunks, visible town areas, fluid spread, fire, explosions, and entity abuse.
+                Indirect griefing is treated the same as direct griefing.
+                """.stripIndent().trim(), "Gameplay"),
+            new Rule(11, "Town Borders & Buffer Zones", """
+                A 16-block protected buffer zone exists around all towns.
+                Within this zone, players may not place or break blocks, modify terrain, fluids, redstone, or entities, or use indirect mechanics to affect the town.
+                Intent is irrelevant. If an action affects the buffer zone, it is a violation.
+                """.stripIndent().trim(), "Gameplay"),
+            new Rule(12, "Names, Labels & Impersonation", """
+                Players may not use any name, label, or identifier that is inappropriate, impersonates another player, or uses another player's username, nickname, or recognizable identity without consent.
+                Consent disputes are resolved by Staff. Staff decisions override claims of permission.
+                """.stripIndent().trim(), "General"),
+            new Rule(13, "Alternate Accounts", """
+                Alternate accounts may not be used to evade punishments, gain unfair advantages, harass, scout, or bypass restrictions.
+                All accounts associated with abuse may be punished simultaneously.
+                """.stripIndent().trim(), "General")
         );
 
         for (Rule rule : defaults) {
@@ -135,6 +194,24 @@ public class RulesManager {
         }
 
         plugin.getLogger().info("Created " + defaults.size() + " default server rules.");
+    }
+
+    private boolean hasLegacyDefaultRules() {
+        List<String> legacyTitles = List.of(
+            "Be Respectful", "No Cheating", "No Griefing", "No Spam",
+            "Listen to Staff", "No Inappropriate Content", "English in Global Chat", "Report Issues"
+        );
+        return rules.size() == legacyTitles.size()
+            && rules.stream().map(Rule::getTitle).toList().containsAll(legacyTitles);
+    }
+
+    private void replaceLegacyDefaultRules() {
+        for (Rule rule : new ArrayList<>(rules)) {
+            deleteRule(rule.getId()).join();
+        }
+        rules.clear();
+        createDefaultRules();
+        plugin.getLogger().info("Replaced legacy default rules with OriginAscendants server rules.");
     }
 
     public List<Rule> getRules() {
