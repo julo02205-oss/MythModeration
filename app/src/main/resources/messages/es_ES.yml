@@ -13,7 +13,7 @@ general:
   invalid-duration: "<red>Formato de duraci\u00f3n inv\u00e1lido. Usa: 1mo, 3d, 1h, 30m, 15s, o permanent"
   invalid-arguments: "<red>Argumentos inv\u00e1lidos. Uso: <white><usage>"
   reload-success: "<green>\u00a1Configuraci\u00f3n recargada exitosamente!"
-  plugin-info: "<gray>MythModeration v<version> por MythModeration & ADF Industries LLC."
+  plugin-info: "<gray>MythModeration v<version> por Chaotic Studios / Mythos Series, directamente afiliado con Origin Ascendants SMP."
 
 # ============================================
 # MUTE

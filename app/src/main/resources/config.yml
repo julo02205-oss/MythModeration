@@ -144,7 +144,7 @@ github-update:
   # Automatically download new versions (saves to plugins/update folder)
   auto-download: true
   # GitHub repository (owner/repo format)
-  repo: 'Midnwave/MythModeration'
+  repo: 'julo02205-oss/MythModeration'
   # GitHub Personal Access Token (required for private repos, leave empty for public)
   token: ''
 

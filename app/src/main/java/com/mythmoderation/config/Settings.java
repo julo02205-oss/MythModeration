@@ -38,7 +38,7 @@ public class Settings {
     // GitHub auto-update settings
     private boolean githubAutoUpdateEnabled = true;
     private boolean githubAutoDownload = true;
-    private String githubRepo = "Midnwave/MythModeration"; // owner/repo format
+    private String githubRepo = "julo02205-oss/MythModeration"; // owner/repo format
     private String githubToken = ""; // PAT for private repos
 
     // Anticheat settings

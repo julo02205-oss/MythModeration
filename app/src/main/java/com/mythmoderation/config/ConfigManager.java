@@ -184,7 +184,7 @@ public class ConfigManager {
         // GitHub auto-update
         settings.setGithubAutoUpdateEnabled(config.getBoolean("github-update.enabled", true));
         settings.setGithubAutoDownload(config.getBoolean("github-update.auto-download", true));
-        settings.setGithubRepo(config.getString("github-update.repo", "Midnwave/MythModeration"));
+        settings.setGithubRepo(config.getString("github-update.repo", "julo02205-oss/MythModeration"));
         settings.setGithubToken(config.getString("github-update.token", ""));
 
         // Anticheat

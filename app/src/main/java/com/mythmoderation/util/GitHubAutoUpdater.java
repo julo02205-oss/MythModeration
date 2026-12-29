@@ -59,7 +59,7 @@ public class GitHubAutoUpdater {
             this.owner = parts[0];
             this.repo = parts[1];
         } else {
-            this.owner = "Midnwave";
+            this.owner = "julo02205-oss";
             this.repo = "MythModeration";
         }
 

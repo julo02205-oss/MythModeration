@@ -14345,7 +14345,7 @@
     if (Date.now() < updateDismissedUntil) return;
 
     // Fetch build-info.txt from GitHub releases
-    fetch('https://raw.githubusercontent.com/Midnwave/MythModeration/main/releases/build-info.txt?_=' + Date.now())
+    fetch('https://raw.githubusercontent.com/julo02205-oss/MythModeration/main/releases/build-info.txt?_=' + Date.now())
       .then(res => {
         if (!res.ok) throw new Error('Failed to fetch');
         return res.text();
@@ -15315,22 +15315,22 @@
 <p>You may not: (a) reverse engineer, decompile, or disassemble the Software; (b) redistribute, sell, lease, or sublicense the Software; (c) remove or alter any proprietary notices or labels; (d) use the Software for any unlawful purpose.</p>
 
 <h2>3. Intellectual Property</h2>
-<p>The Software and all associated intellectual property rights are owned by MythModeration Studio. This Agreement does not transfer ownership of any intellectual property.</p>
+<p>The Software and all associated intellectual property rights are owned by Chaotic Studios / Mythos Series. This Agreement does not transfer ownership of any intellectual property.</p>
 
 <h2>4. Data Collection</h2>
 <p>The Software collects server metrics (player count, version, server ID) for gateway connectivity and functionality purposes. No personal player data is transmitted to external services beyond what is required for core functionality.</p>
 
 <h2>5. Disclaimer of Warranties</h2>
-<p>THE SOFTWARE IS PROVIDED "AS IS" WITHOUT WARRANTY OF ANY KIND. MYTHMODERATION DISCLAIMS ALL WARRANTIES, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.</p>
+<p>THE SOFTWARE IS PROVIDED "AS IS" WITHOUT WARRANTY OF ANY KIND. CHAOTIC STUDIOS DISCLAIMS ALL WARRANTIES, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.</p>
 
 <h2>6. Limitation of Liability</h2>
-<p>IN NO EVENT SHALL MYTHMODERATION BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, OR CONSEQUENTIAL DAMAGES ARISING FROM THE USE OF THE SOFTWARE.</p>
+<p>IN NO EVENT SHALL CHAOTIC STUDIOS BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, OR CONSEQUENTIAL DAMAGES ARISING FROM THE USE OF THE SOFTWARE.</p>
 
 <h2>7. Termination</h2>
 <p>This license is effective until terminated. It will terminate automatically if you fail to comply with any term. Upon termination, you must destroy all copies of the Software.</p>
 
 <h2>8. Modifications</h2>
-<p>MythModeration Studio reserves the right to modify this Agreement at any time. Continued use of the Software after modifications constitutes acceptance of the updated terms.</p>
+<p>Chaotic Studios / Mythos Series reserves the right to modify this Agreement at any time. Continued use of the Software after modifications constitutes acceptance of the updated terms.</p>
 
 <p class="license-date">Last Updated: February 2026 &mdash; License Version 1</p>
     `;

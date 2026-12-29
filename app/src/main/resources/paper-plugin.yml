@@ -4,7 +4,12 @@ main: com.mythmoderation.MythModeration
 api-version: '1.21'
 description: |
   Advanced, premium moderation for Minecraft.
-  MythModeration provides moderation, administration, and web panel tools.
+  MythModeration is developed by Chaotic Studios as part of Mythos Series and is
+  directly affiliated with the Origin Ascendants SMP.
+authors:
+  - Chaotic Studios
+  - Mythos Series
+  - Origin Ascendants SMP
 
 dependencies:
   server:

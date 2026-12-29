@@ -668,5 +668,5 @@ public class MyPlugin extends JavaPlugin implements Listener {
 
 ## Support
 
-- GitHub Issues: [https://github.com/Midnwave/MythModeration/issues](https://github.com/Midnwave/MythModeration/issues)
-- Documentation: [https://github.com/Midnwave/MythModeration/wiki](https://github.com/Midnwave/MythModeration/wiki)
+- GitHub Issues: [https://github.com/julo02205-oss/MythModeration/issues](https://github.com/julo02205-oss/MythModeration/issues)
+- Documentation: [https://github.com/julo02205-oss/MythModeration/wiki](https://github.com/julo02205-oss/MythModeration/wiki)
