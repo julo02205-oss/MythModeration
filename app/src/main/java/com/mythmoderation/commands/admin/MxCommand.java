@@ -1361,7 +1361,7 @@ public class MxCommand extends BaseCommand {
         sendMessage(sender, "<white><bold>" + formattedCode + "</bold>");
         sendMessage(sender, "");
         sendMessage(sender, "<yellow>This code expires in <white>10 minutes<yellow>.");
-        sendMessage(sender, "<gray>Go to <aqua><click:open_url:'https://mythmoderation.net/link'><hover:show_text:'<gray>Click to open'>mythmoderation.net/link</hover></click></aqua> <gray>and enter this code.");
+        sendMessage(sender, "<gray>Go to <aqua><click:open_url:'https://admin.originascendants.com/link'><hover:show_text:'<gray>Click to open'>admin.originascendants.com/link</hover></click></aqua> <gray>and enter this code.");
         sendMessage(sender, "");
         sendMessage(sender, "<red><bold>DO NOT</bold></red> <red>share this code with anyone!");
         sendMessage(sender, "<gradient:#a855f7:#ec4899>━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</gradient>");

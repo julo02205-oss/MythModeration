@@ -32,7 +32,7 @@
   // Gateway configuration - domains that indicate we're using gateway mode
   const GATEWAY_DOMAINS = [
     'admin.originascendants.com',       // Custom domain (production)
-    'mythmoderation.net',             // Main site (admin panel at /admin)
+    'originascendants.com',           // Main site
     'panel-mythmoderation.pages.dev', // Cloudflare Pages subdomain (staging)
     'trycloudflare.com'        // Quick Tunnel domain (temporary testing)
   ];
@@ -59,8 +59,8 @@
       return base.startsWith('wss://') ? `${base}/panel` : `wss://${base}/panel`;
     }
 
-    // Default for production mythmoderation.net domains → admin.originascendants.com
-    if (hostname === 'admin.originascendants.com' || hostname === 'mythmoderation.net' || hostname.endsWith('.mythmoderation.net')) {
+    // Default for production OriginAscendants domains → admin.originascendants.com
+    if (hostname === 'admin.originascendants.com' || hostname === 'originascendants.com' || hostname.endsWith('.originascendants.com')) {
       return 'wss://admin.originascendants.com/panel';
     }
 

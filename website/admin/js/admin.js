@@ -22,8 +22,8 @@
             return base.startsWith('wss://') ? `${base}/admin` : `wss://${base}/admin`;
         }
 
-        // Production mythmoderation.net domains → admin.originascendants.com
-        if (hostname === 'mythmoderation.net' || hostname.endsWith('.mythmoderation.net')) {
+        // Production OriginAscendants domain → admin.originascendants.com
+        if (hostname === 'originascendants.com') {
             return 'wss://admin.originascendants.com/admin';
         }
 

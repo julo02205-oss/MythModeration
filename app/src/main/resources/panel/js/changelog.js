@@ -332,7 +332,7 @@ window.MX_CHANGELOGS = [
         type: "new",
         title: "New Features",
         items: [
-          "**Website Auth** - Added password-based sign-in to mythmoderation.net with account dropdown in nav bar",
+          "**Website Auth** - Added password-based sign-in to admin.originascendants.com with account dropdown in nav bar",
           "**Review System** - Users can rate MythModeration 1-5 stars with a description on the homepage",
           "**Reviews API** - New GET/POST /api/reviews gateway endpoints for the review board"
         ]
@@ -454,11 +454,11 @@ window.MX_CHANGELOGS = [
         type: "new",
         title: "New Features",
         items: [
-          "**Secure Link Auth** - New `/myths link` command generates a 10-digit code for secure account linking via mythmoderation.net/link",
+          "**Secure Link Auth** - New `/myths link` command generates a 10-digit code for secure account linking via admin.originascendants.com/link",
           "**Password Authentication** - Panel now supports username + password login with Argon2id hashing",
           "**Device Fingerprint Auto Sign-In** - Trusted devices can skip the login page automatically",
           "**Account Security Settings** - Change password, toggle auto sign-in, and revoke all sessions from the Settings page",
-          "**Link Page** - New mythmoderation.net/link page with 4-step animated flow: code entry, identity confirm, password creation, success"
+          "**Link Page** - New admin.originascendants.com/link page with 4-step animated flow: code entry, identity confirm, password creation, success"
         ]
       },
       {

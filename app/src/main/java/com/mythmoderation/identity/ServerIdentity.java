@@ -419,7 +419,7 @@ public class ServerIdentity {
      * Get the panel URL for this server.
      * Uses the progressive prefix (starts short, expands if needed).
      *
-     * @param baseDomain Base domain like "mythmoderation.net" or "mythmoderation.pages.dev"
+     * @param baseDomain Base domain like "admin.originascendants.com" or "mythmoderation.pages.dev"
      */
     public String getPanelUrl(String baseDomain) {
         return "https://panel." + baseDomain + "/" + getUrlPrefix() + "/";

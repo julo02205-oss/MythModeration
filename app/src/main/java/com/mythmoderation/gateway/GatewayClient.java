@@ -306,7 +306,7 @@ public class GatewayClient {
         plugin.getServerIdentity().setPremium(premium, premiumExpiresAt);
 
         logImportant("Registered! Server ID: " + serverId + ", URL prefix: " + urlPrefix);
-        logImportant("Panel URL: " + plugin.getServerIdentity().getPanelUrl("mythmoderation.net"));
+        logImportant("Panel URL: https://admin.originascendants.com/" + urlPrefix + "/");
         if (premium) {
             logImportant("Premium status: ACTIVE");
         }

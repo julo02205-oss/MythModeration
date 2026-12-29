@@ -648,7 +648,7 @@ player-portal:
 # When enabled, your panel is accessible at: admin.originascendants.com/{server-id}/
 # No port forwarding, SSL certificates, or Cloudflare Tunnel setup required!
 gateway:
-  # Enable gateway connection (set to false to opt-out of mythmoderation.net hosting)
+  # Enable gateway connection (set to false to opt-out of hosted gateway access)
   # When disabled, panel is only accessible via direct IP:port
   enabled: true
 

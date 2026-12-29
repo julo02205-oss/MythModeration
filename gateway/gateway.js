@@ -1197,6 +1197,30 @@ const server = http.createServer((req, res) => {
         return;
     }
 
+    // Serve the account-link page from the website source.
+    const linkDir = path.resolve(path.join(__dirname, '..', 'website', 'link'));
+    const linkIndex = path.join(linkDir, 'index.html');
+    const linkAssets = {
+        '/link': linkIndex,
+        '/link/': linkIndex,
+        '/link/link.css': path.join(linkDir, 'link.css'),
+        '/link/link.js': path.join(linkDir, 'link.js'),
+        '/images/logo.png': path.resolve(path.join(__dirname, '..', 'website', 'images', 'logo.png'))
+    };
+    const linkFile = linkAssets[url.pathname];
+    if (linkFile && fs.existsSync(linkFile) && fs.statSync(linkFile).isFile()) {
+        const ext = path.extname(linkFile);
+        const contentTypes = {
+            '.html': 'text/html',
+            '.css': 'text/css',
+            '.js': 'application/javascript',
+            '.png': 'image/png'
+        };
+        res.writeHead(200, { 'Content-Type': contentTypes[ext] || 'text/plain' });
+        fs.createReadStream(linkFile).pipe(res);
+        return;
+    }
+
     // Serve panel files if they exist locally (for development)
     const panelDir = path.resolve(path.join(__dirname, 'panel'));
     const requestedFile = url.pathname === '/' ? 'index.html' : url.pathname;

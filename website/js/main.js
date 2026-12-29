@@ -7,7 +7,7 @@ function getGatewayUrl() {
     if (hostname.endsWith('.trycloudflare.com')) return `https://${window.location.host}`;
     const stored = localStorage.getItem('mythmoderation_gateway_url');
     if (stored) return stored.replace(/\/+$/, '');
-    if (hostname === 'mythmoderation.net' || hostname.endsWith('.mythmoderation.net')) return 'https://admin.originascendants.com';
+    if (hostname === 'originascendants.com') return 'https://admin.originascendants.com';
     if (hostname.endsWith('.pages.dev')) return 'https://admin.originascendants.com';
     return `https://${hostname}`;
 }
