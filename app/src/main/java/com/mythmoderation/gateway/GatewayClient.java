@@ -35,7 +35,7 @@ public class GatewayClient {
     private static final int MAX_BACKOFF_SECONDS = 300; // 5 minutes max
 
     private final MythModeration plugin;
-    private final String gatewayUrl;
+    private String gatewayUrl;
     private final boolean debugLogging;
     private final GatewaySecretManager secretManager;
 
@@ -73,6 +73,8 @@ public class GatewayClient {
      * Start the gateway client and connect to the gateway.
      */
     public void start() {
+        gatewayUrl = plugin.getConfigManager().getSettings().getGatewayUrl();
+
         if (!plugin.getConfigManager().getSettings().isGatewayEnabled()) {
             plugin.getLogger().info("[Gateway] Gateway connection disabled in config");
             return;
@@ -131,6 +133,7 @@ public class GatewayClient {
     public void reconnect() {
         log("Force reconnect requested");
         reconnectAttempts.set(0);
+        gatewayUrl = plugin.getConfigManager().getSettings().getGatewayUrl();
 
         if (wsClient != null) {
             wsClient.close();
