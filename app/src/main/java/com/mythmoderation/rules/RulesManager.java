@@ -32,6 +32,8 @@ public class RulesManager {
             createDefaultRules();
         } else if (hasLegacyDefaultRules()) {
             replaceLegacyDefaultRules();
+        } else {
+            appendMissingOriginAscendantsRules();
         }
     }
 
@@ -121,7 +123,17 @@ public class RulesManager {
     }
 
     private void createDefaultRules() {
-        List<Rule> defaults = List.of(
+        List<Rule> defaults = getOriginAscendantsRules();
+
+        for (Rule rule : defaults) {
+            saveRule(rule);
+        }
+
+        plugin.getLogger().info("Created " + defaults.size() + " default server rules.");
+    }
+
+    private List<Rule> getOriginAscendantsRules() {
+        return List.of(
             new Rule(1, "Server Rules & Enforcement", """
                 Rules apply to all platforms, including In-Game, Discord, Forums, Signs, Books, Items, Skins, Builds, and Usernames.
                 All rules are enforced under PG-13 standards, not PG.
@@ -188,12 +200,6 @@ public class RulesManager {
                 All accounts associated with abuse may be punished simultaneously.
                 """.stripIndent().trim(), "General")
         );
-
-        for (Rule rule : defaults) {
-            saveRule(rule);
-        }
-
-        plugin.getLogger().info("Created " + defaults.size() + " default server rules.");
     }
 
     private boolean hasLegacyDefaultRules() {
@@ -212,6 +218,26 @@ public class RulesManager {
         rules.clear();
         createDefaultRules();
         plugin.getLogger().info("Replaced legacy default rules with OriginAscendants server rules.");
+    }
+
+    private void appendMissingOriginAscendantsRules() {
+        List<String> existingTitles = rules.stream()
+            .map(Rule::getTitle)
+            .map(String::toLowerCase)
+            .toList();
+        int nextOrder = rules.stream().mapToInt(Rule::getOrder).max().orElse(0) + 1;
+        int added = 0;
+
+        for (Rule rule : getOriginAscendantsRules()) {
+            if (existingTitles.contains(rule.getTitle().toLowerCase())) continue;
+            rule.setOrder(nextOrder++);
+            saveRule(rule).join();
+            added++;
+        }
+
+        if (added > 0) {
+            plugin.getLogger().info("Added " + added + " missing OriginAscendants server rules.");
+        }
     }
 
     public List<Rule> getRules() {
