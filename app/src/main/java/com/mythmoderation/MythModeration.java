@@ -383,10 +383,6 @@ public final class MythModeration extends JavaPlugin {
         long endTime = System.currentTimeMillis();
         logStartup("MythModeration enabled successfully in " + (endTime - startTime) + "ms!");
 
-        // Dev Build Tester advertisement to Discord webhook
-        if (debugWebhook != null && debugWebhook.isEnabled()) {
-            debugWebhook.success("★ Dev Build Tester Applications are now open! Apply at: https://discord.com/channels/1131588549892907089/1309211930665156668 | Discord: https://discord.gg/jQGMhKA5m6");
-        }
     }
 
     @Override
@@ -621,16 +617,13 @@ public final class MythModeration extends JavaPlugin {
             "",
             RESET + "           Advanced Moderation for Minecraft",
             "",
-            GRAY + "   © 2026 Chaotic Studios / Mythos Series",
+            GRAY + "   © 2026 Chaotic Myths Studio",
             GRAY + "   Version: " + WHITE + getDescription().getVersion(),
             "",
             GRAY + "   Discord:",
-            GRAY + "   - MythModeration: " + LIGHT_BLUE + "https://discord.gg/jQGMhKA5m6",
+            GRAY + "   - Built by: " + LIGHT_BLUE + "Chaotic Myths Studio",
             GRAY + "   - Direct affiliation: " + LIGHT_BLUE + "Origin Ascendants SMP",
             "",
-            WHITE + "   ★ Dev Build Tester Applications Now Open!",
-            GRAY + "   Apply: " + LIGHT_BLUE + "https://discord.com/channels/1131588549892907089/1309211930665156668",
-            GRAY + "   Discord: " + LIGHT_BLUE + "https://discord.gg/jQGMhKA5m6",
             ""
         };
 

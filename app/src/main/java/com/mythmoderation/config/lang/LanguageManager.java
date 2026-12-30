@@ -47,7 +47,7 @@ public class LanguageManager {
         DEFAULTS.put("general.invalid-duration", "<red>Invalid duration format. Use: 1mo, 3d, 1h, 30m, 15s, or permanent");
         DEFAULTS.put("general.invalid-arguments", "<red>Invalid arguments. Usage: <white><usage>");
         DEFAULTS.put("general.reload-success", "<green>Configuration reloaded successfully!");
-        DEFAULTS.put("general.plugin-info", "<gray>MythModeration v<version> by Chaotic Studios / Mythos Series, directly affiliated with Origin Ascendants SMP.");
+        DEFAULTS.put("general.plugin-info", "<gray>MythModeration v<version> built by Chaotic Myths Studio, directly affiliated with Origin Ascendants SMP.");
 
         // Mute
         DEFAULTS.put("mute.success", "<green>Successfully muted <yellow><player></yellow> for <white><duration></white>.");

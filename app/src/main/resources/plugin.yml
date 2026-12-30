@@ -4,14 +4,14 @@ main: com.mythmoderation.MythModeration
 api-version: '1.21'
 description: |
   Advanced, premium moderation for Minecraft.
-  MythModeration is developed by Chaotic Studios as part of Mythos Series and is
-  directly affiliated with the Origin Ascendants SMP.
-  Copyright (c) 2024-2026 Chaotic Studios / Mythos Series.
+  MythModeration is built by Chaotic Myths Studio and is directly affiliated
+  with the Origin Ascendants SMP.
+  Copyright (c) 2024-2026 Chaotic Myths Studio.
   Directly affiliated with Origin Ascendants SMP.
   The MythModeration Web Panel and all associated assets are proprietary software.
   Redistribution, modification, or commercial use of the web panel component
-  is strictly prohibited without explicit written permission from Chaotic Studios.
-author: Chaotic Studios
+  is strictly prohibited without explicit written permission from Chaotic Myths Studio.
+author: Chaotic Myths Studio
 website: https://github.com/julo02205-oss/MythModeration
 softdepend:
   - LuckPerms

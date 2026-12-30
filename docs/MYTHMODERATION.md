@@ -1,6 +1,6 @@
 # MythModeration
 
-MythModeration is a production-oriented Paper moderation plugin developed by Chaotic Studios as part of Mythos Series and directly affiliated with the Origin Ascendants SMP.
+MythModeration is a production-oriented Paper moderation plugin built by Chaotic Myths Studio and directly affiliated with the Origin Ascendants SMP.
 
 ## Installation
 

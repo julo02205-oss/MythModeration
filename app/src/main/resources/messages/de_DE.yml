@@ -13,7 +13,7 @@ general:
   invalid-duration: "<red>Ung\u00fcltiges Dauerformat. Verwende: 1mo, 3d, 1h, 30m, 15s, oder permanent"
   invalid-arguments: "<red>Ung\u00fcltige Argumente. Verwendung: <white><usage>"
   reload-success: "<green>Konfiguration erfolgreich neu geladen!"
-  plugin-info: "<gray>MythModeration v<version> von Chaotic Studios / Mythos Series, direkt verbunden mit Origin Ascendants SMP."
+  plugin-info: "<gray>MythModeration v<version> gebaut von Chaotic Myths Studio, direkt verbunden mit Origin Ascendants SMP."
 
 # ============================================
 # STUMMSCHALTUNG
