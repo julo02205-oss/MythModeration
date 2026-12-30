@@ -57,7 +57,7 @@ public class CommandManager {
         }
 
         this.mxCommand = new MxCommand(plugin);
-        registerPaperCommand(commandMap, "mythmoderation", mxCommand, "Main MythModeration command", List.of("myths", "mx"));
+        registerPaperCommand(commandMap, "mythmoderation", mxCommand, "Main MythModeration command", List.of("myths", "mx", "mm", "om", "cm"));
 
         registerPaperCommand(commandMap, "ban", new BanCommand(plugin), "Ban a player", List.of());
         registerPaperCommand(commandMap, "mute", new MuteCommand(plugin), "Mute a player", List.of());

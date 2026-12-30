@@ -31,14 +31,17 @@ public class PunishCommand extends BaseCommand {
             String targetName = args[0];
 
             Player target = Bukkit.getPlayer(targetName);
-            if (target != null) {
-                plugin.getGuiManager().open(player, new PunishPlayerGui(plugin, target));
+            @SuppressWarnings("deprecation")
+            OfflinePlayer offlineTarget = Bukkit.getOfflinePlayer(targetName);
+
+            if (target == null && !offlineTarget.hasPlayedBefore() && !offlineTarget.isOnline()) {
+                plugin.getMxCommand().executeCommand(sender, args);
                 return;
             }
 
-            @SuppressWarnings("deprecation")
-            OfflinePlayer offlineTarget = Bukkit.getOfflinePlayer(targetName);
-            if (offlineTarget.hasPlayedBefore() || offlineTarget.isOnline()) {
+            if (target != null) {
+                plugin.getGuiManager().open(player, new PunishPlayerGui(plugin, target));
+            } else if (offlineTarget.hasPlayedBefore() || offlineTarget.isOnline()) {
                 plugin.getGuiManager().open(player, new PunishPlayerGui(plugin, offlineTarget));
             } else {
                 sendMessage(sender, MessageKey.PLAYER_NOT_FOUND, "player", targetName);

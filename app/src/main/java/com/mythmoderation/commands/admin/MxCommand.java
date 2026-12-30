@@ -52,6 +52,7 @@ public class MxCommand extends BaseCommand {
                     plugin.getGuiManager().open(player, new MainMenuGui(plugin));
                     return;
                 }
+
             }
             sendHelp(sender);
             return;
@@ -103,6 +104,10 @@ public class MxCommand extends BaseCommand {
 
             default -> sendMessage(sender, "<red>Unknown subcommand: " + subcommand + ". Use /myths help for a list.");
         }
+    }
+
+    public void executeCommand(CommandSender sender, String[] args) {
+        execute(sender, args);
     }
 
     private void handleReload(CommandSender sender) {

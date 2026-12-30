@@ -40,7 +40,7 @@ commands:
   mythmoderation:
     description: Main MythModeration command with administrative subcommands
     usage: /<command> [subcommand] [args]
-    aliases: [myths, mx]
+    aliases: [myths, mx, mm, om, cm]
 
   # Core Punishment Commands
   ban:
