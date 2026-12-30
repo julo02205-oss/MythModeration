@@ -57,7 +57,7 @@ jobs:
       run: chmod +x gradlew
 
     - name: Build with Gradle
-      run: ./gradlew clean build --no-daemon
+      run: ./gradlew clean :app:clean build --no-daemon
 
     - name: Copy JAR to releases folder
       id: version
