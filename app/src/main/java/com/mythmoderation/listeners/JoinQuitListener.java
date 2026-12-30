@@ -137,12 +137,6 @@ public class JoinQuitListener implements Listener {
             plugin.getWatchlistManager().onPlayerJoin(player);
         }
 
-        // Staff notifications on first join
-        if (PermissionUtil.hasPermission(player, "mythmoderation.staff")) {
-            plugin.getServer().getScheduler().runTaskLater(plugin, () -> {
-            }, 60L); // 3 seconds delay
-        }
-
         // Staff gateway link reminder — every 30 min if gateway enabled + not linked
         if (PermissionUtil.hasPermission(player, "mythmoderation.staff")
                 && plugin.getGatewayClient() != null
