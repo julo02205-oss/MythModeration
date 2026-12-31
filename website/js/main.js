@@ -805,7 +805,6 @@ async function logout() {
         } catch (e) { /* Best effort */ }
     }
     clearSession();
-    localStorage.removeItem('mx_promo_dismissed');
     updateNavAuth(false);
     const account = document.getElementById('navAccount');
     if (account) account.classList.remove('open');

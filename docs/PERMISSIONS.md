@@ -27,7 +27,7 @@ Complete reference for all MythModeration permissions. This document covers comm
 ## Wildcard Permissions
 
 | Permission | Description | Default |
-|------------|-------------|---------|
+| ------------ | ------------- | --------- |
 | `mythmoderation.*` | Access to ALL MythModeration features | op |
 | `mythmoderation.command.*` | Access to all MythModeration commands | op |
 | `mythmoderation.notify.*` | Receive all staff notifications | op |
@@ -40,7 +40,7 @@ Complete reference for all MythModeration permissions. This document covers comm
 ### Ban Commands
 
 | Permission | Description | Command | Default |
-|------------|-------------|---------|---------|
+| ------------ | ------------- | --------- | --------- |
 | `mythmoderation.ban` | Ban players permanently or temporarily | `/ban <player> [duration] [reason]` | op |
 | `mythmoderation.tempban` | Temporarily ban players (duration required) | `/tempban <player> <duration> [reason]` | op |
 | `mythmoderation.ipban` | Ban players by IP address (affects all accounts) | `/ipban <player> [duration] [reason]` | op |
@@ -48,7 +48,7 @@ Complete reference for all MythModeration permissions. This document covers comm
 ### Mute Commands
 
 | Permission | Description | Command | Default |
-|------------|-------------|---------|---------|
+| ------------ | ------------- | --------- | --------- |
 | `mythmoderation.mute` | Mute players permanently or temporarily | `/mute <player> [duration] [reason]` | op |
 | `mythmoderation.tempmute` | Temporarily mute players (duration required) | `/tempmute <player> <duration> [reason]` | op |
 | `mythmoderation.ipmute` | Mute players by IP address | `/ipmute <player> [duration] [reason]` | op |
@@ -56,7 +56,7 @@ Complete reference for all MythModeration permissions. This document covers comm
 ### Other Punishments
 
 | Permission | Description | Command | Default |
-|------------|-------------|---------|---------|
+| ------------ | ------------- | --------- | --------- |
 | `mythmoderation.warn` | Issue warnings to players | `/warn <player> [duration] [reason]` | op |
 | `mythmoderation.ipwarn` | Warn players by IP address | `/ipwarn <player> [duration] [reason]` | op |
 | `mythmoderation.kick` | Kick players from the server | `/kick <player> [reason]` | op |
@@ -67,7 +67,7 @@ Complete reference for all MythModeration permissions. This document covers comm
 ## Unpunishment Commands
 
 | Permission | Description | Command | Default |
-|------------|-------------|---------|---------|
+| ------------ | ------------- | --------- | --------- |
 | `mythmoderation.unban` | Remove active bans | `/unban <player\|caseId> [reason]` | op |
 | `mythmoderation.unmute` | Remove active mutes | `/unmute <player\|caseId> [reason]` | op |
 | `mythmoderation.unwarn` | Remove active warnings | `/unwarn <player\|caseId> [reason]` | op |
@@ -80,7 +80,7 @@ Complete reference for all MythModeration permissions. This document covers comm
 These permissions control access to punishment command flags.
 
 | Permission | Flag | Description | Default |
-|------------|------|-------------|---------|
+| ------------ | ------ | ------------- | --------- |
 | `mythmoderation.delete` | `-d` | Delete punishments entirely (removes from history) | op |
 | `mythmoderation.delete.own` | `-d` | Delete only your own punishments | op |
 | `mythmoderation.modify` | `-m` | Modify existing punishments | op |
@@ -98,7 +98,7 @@ These permissions control access to punishment command flags.
 ### Player Checks
 
 | Permission | Description | Command | Default |
-|------------|-------------|---------|---------|
+| ------------ | ------------- | --------- | --------- |
 | `mythmoderation.check` | View comprehensive player information panel | `/check <player>` | op |
 | `mythmoderation.check.ip` | See IP addresses in `/check` output | - | op |
 | `mythmoderation.checkban` | Check if a player is banned | `/checkban <player\|caseId>` | op |
@@ -108,7 +108,7 @@ These permissions control access to punishment command flags.
 ### History & Lists
 
 | Permission | Description | Command | Default |
-|------------|-------------|---------|---------|
+| ------------ | ------------- | --------- | --------- |
 | `mythmoderation.history` | View punishment history for a player | `/history <player> [type]` | op |
 | `mythmoderation.staffhistory` | View punishments issued by a staff member | `/staffhistory <staff> [type]` | op |
 | `mythmoderation.warnings` | View your own active warnings | `/warnings [player]` | **true** |
@@ -125,7 +125,7 @@ These permissions control access to punishment command flags.
 > **Sensitive Data**: These commands expose player IP addresses and account associations.
 
 | Permission | Description | Command | Default |
-|------------|-------------|---------|---------|
+| ------------ | ------------- | --------- | --------- |
 | `mythmoderation.dupeip` | Check for alt accounts sharing IPs | `/dupeip <player\|ip>` | op |
 | `mythmoderation.iphistory` | View complete IP history for a player | `/iphistory <player>` | op |
 | `mythmoderation.ipreport` | Show duplicate IPs among online players | `/ipreport` | op |
@@ -153,7 +153,7 @@ These permissions control access to punishment command flags.
 ### Command Blacklist
 
 | Permission | Description | Command | Default |
-|------------|-------------|---------|---------|
+| ------------ | ------------- | --------- | --------- |
 | `mythmoderation.cmdblacklist` | Blacklist commands for specific players | `/cmdblacklist <player> <command> [duration]` | op |
 | `mythmoderation.cmdunblacklist` | Remove command blacklists | `/cmdunblacklist <player> <command>` | op |
 | `mythmoderation.cmdhistory` | View command history for a player | `/cmdhistory <player> [page]` | op |
@@ -161,7 +161,7 @@ These permissions control access to punishment command flags.
 ### Activity Logs
 
 | Permission | Description | Command | Default |
-|------------|-------------|---------|---------|
+| ------------ | ------------- | --------- | --------- |
 | `mythmoderation.log` | View player activity logs | `/log <player> [action:type] [time:duration]` | op |
 | `mythmoderation.log.view` | Alias for `mythmoderation.log` | - | op |
 | `mythmoderation.log.teleport` | Teleport to locations from activity log | Click in log GUI | op |
@@ -186,7 +186,7 @@ These permissions control access to punishment command flags.
 ### Core Vanish
 
 | Permission | Description | Default |
-|------------|-------------|---------|
+| ------------ | ------------- | --------- |
 | `mythmoderation.vanish` | Toggle vanish for yourself | op |
 | `mythmoderation.vanish.others` | Toggle vanish for other players | op |
 | `mythmoderation.command.vanish` | Use the vanish command | op |
@@ -197,7 +197,7 @@ These permissions control access to punishment command flags.
 Vanish levels create a hierarchy - higher levels can see lower levels.
 
 | Permission | Description | Default |
-|------------|-------------|---------|
+| ------------ | ------------- | --------- |
 | `mythmoderation.vanish.level.1` | Vanish at level 1 (basic) | false |
 | `mythmoderation.vanish.level.2` | Vanish at level 2 | false |
 | `mythmoderation.vanish.level.3` | Vanish at level 3 | false |
@@ -210,7 +210,7 @@ Vanish levels create a hierarchy - higher levels can see lower levels.
 ### Vanish Behaviors
 
 | Permission | Description | Default |
-|------------|-------------|---------|
+| ------------ | ------------- | --------- |
 | `mythmoderation.vanish.pickup` | Pick up items while vanished | false |
 | `mythmoderation.vanish.chat` | Chat while vanished | false |
 | `mythmoderation.vanish.place` | Place blocks while vanished | false |
@@ -226,7 +226,7 @@ Vanish levels create a hierarchy - higher levels can see lower levels.
 ## Disguise System
 
 | Permission | Description | Default |
-|------------|-------------|---------|
+| ------------ | ------------- | --------- |
 | `mythmoderation.disguise` | Use disguise commands | op |
 | `mythmoderation.command.disguise` | Access `/disguise` command | op |
 | `mythmoderation.disguise.rank.<rank>` | Disguise as a specific rank (e.g., `mythmoderation.disguise.rank.vip`) | false |
@@ -246,7 +246,7 @@ Vanish levels create a hierarchy - higher levels can see lower levels.
 ### Server Management
 
 | Permission | Description | Command | Default |
-|------------|-------------|---------|---------|
+| ------------ | ------------- | --------- | --------- |
 | `mythmoderation.lockdown` | Enable/disable server lockdown | `/lockdown [local\|global] [end]` | op |
 | `mythmoderation.lockdown.bypass` | Join during lockdown | - | op |
 | `mythmoderation.prunehistory` | Remove old punishments from history | `/prunehistory <player> [duration]` | op |
@@ -255,7 +255,7 @@ Vanish levels create a hierarchy - higher levels can see lower levels.
 ### Configuration
 
 | Permission | Description | Command | Default |
-|------------|-------------|---------|---------|
+| ------------ | ------------- | --------- | --------- |
 | `mythmoderation.reload` | Reload plugin configuration | `/myths reload` | op |
 | `mythmoderation.info` | View database and plugin info | `/myths info` | op |
 | `mythmoderation.servers` | View connected proxy servers | `/myths servers` | op |
@@ -271,7 +271,7 @@ Vanish levels create a hierarchy - higher levels can see lower levels.
 ## Bypass Permissions
 
 | Permission | Description | Default |
-|------------|-------------|---------|
+| ------------ | ------------- | --------- |
 | `mythmoderation.bypass.*` | Bypass all restrictions | op |
 | `mythmoderation.bypass.mute` | Chat while muted | false |
 | `mythmoderation.bypass.slowmode` | Bypass chat slowmode | op |
@@ -286,7 +286,7 @@ Vanish levels create a hierarchy - higher levels can see lower levels.
 These control which staff notifications a player receives.
 
 | Permission | Description | Default |
-|------------|-------------|---------|
+| ------------ | ------------- | --------- |
 | `mythmoderation.notify.*` | Receive all notifications | op |
 | `mythmoderation.notify.punishments` | See punishment broadcasts | op |
 | `mythmoderation.notify.automod` | See automod trigger alerts | op |
@@ -310,7 +310,7 @@ These control which staff notifications a player receives.
 These control which alert types a staff member can see. Each alert type can be configured (Everyone, Watchlist Only, Off) in the staff settings GUI if the player has the corresponding permission.
 
 | Permission | Description | Alert Type | Default |
-|------------|-------------|------------|---------|
+| ------------ | ------------- | ------------ | --------- |
 | `mythmoderation.alerts.*` | Receive all alert types | All | op |
 | `mythmoderation.alerts.ban` | See ban alerts | Ban | op |
 | `mythmoderation.alerts.kick` | See kick alerts | Kick | op |
@@ -332,7 +332,7 @@ These control which alert types a staff member can see. Each alert type can be c
 Staff members can configure each alert type with these options:
 
 | Level | Description |
-|-------|-------------|
+| ------- | ------------- |
 | **Everyone** | Receive alerts for all players (default for most alerts) |
 | **Watchlist Only** | Only receive alerts for players on the watchlist |
 | **Off** | Do not receive these alerts |
@@ -342,7 +342,7 @@ Staff members can configure each alert type with these options:
 Command alerts have additional configuration:
 
 | Level | Description |
-|-------|-------------|
+| ------- | ------------- |
 | **Everyone** | See all player commands |
 | **Watchlist Only** | Only see commands from watchlist players |
 | **Blacklisted Only** | Only see blacklisted command attempts (default) |
@@ -367,7 +367,7 @@ Command alerts have additional configuration:
 These permissions control which configuration sections a staff member can view and modify in the web panel Settings/Configuration page. Without the required permission, the backend will not send the config data and will reject save attempts.
 
 | Permission | Description | Config Section | Default |
-|------------|-------------|----------------|---------|
+| ------------ | ------------- | ---------------- | --------- |
 | `mythmoderation.admin.*` | Access to all admin configuration sections | All | op |
 | `mythmoderation.admin.warnings` | View and modify warning settings (escalation, categories, tiers) | Warning Settings | op |
 | `mythmoderation.admin.mutes` | View and modify mute settings (blocked channels, staff visibility) | Mute Settings | op |
@@ -380,10 +380,12 @@ These permissions control which configuration sections a staff member can view a
 | `mythmoderation.anticheat.configure` | View and modify anticheat integration settings | Anticheat Integration | op |
 
 **Backend Enforcement:**
+
 - **GET_SERVER_SETTINGS**: Each config section is only included in the response if the user has the corresponding permission. Users without permission receive server info and database stats but not the restricted config data.
 - **UPDATE_* handlers**: Each save handler checks the required permission before applying changes. If denied, a `PERMISSION_DENIED` error is returned.
 
 **Frontend Enforcement:**
+
 - The `gateConfigPermissions()` function in `app.js` disables configuration cards with a lock overlay when the user lacks the corresponding permission.
 
 ---

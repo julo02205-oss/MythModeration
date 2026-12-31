@@ -53,8 +53,26 @@ const CONFIG = {
 // Cloudflare Admin Secret for license API
 const CLOUDFLARE_ADMIN_SECRET = process.env.CLOUDFLARE_ADMIN_SECRET || '16a72a240d6934b3ddc1730e16bc83cafbb01912ac2a435b05f95e0e0ac0727d';
 
-// Admin UUIDs (comma-separated Minecraft UUIDs allowed to access admin panel)
-const ADMIN_UUIDS = new Set((process.env.ADMIN_UUIDS || '').split(',').map(u => u.trim()).filter(Boolean));
+// Staff roles. UUIDs are canonical Minecraft UUIDs; usernames are retained for documentation.
+const STAFF_ROLES = Object.freeze({
+    'aec1c645-d325-449a-bf1d-d9e28865c3a8': { username: 'iJinhsi_', role: 'Developer' },
+    '4e026e99-5d25-4c18-8358-2d77e4aa55df': { username: 'ScarletRevera', role: 'Admin' },
+    '381f7ccc-79f8-4d15-a09a-67810605ce2e': { username: 'spn_423', role: 'Admin' },
+    '2c8a1eb8-067a-4590-b811-dd5a673e3cb5': { username: 'zynel_0', role: 'Admin' },
+    '7f751298-e514-4829-9c46-8ea14b730c33': { username: '0oRainyDayso0', role: 'Mods' },
+    '8b532c06-c863-4118-b0a9-5b91766f2de7': { username: 'Addison_berk', role: 'Mods' },
+    '9cbff550-67ec-446f-872e-f57729a9ad60': { username: 'WeirdRacoon', role: 'Mods' },
+    '8f3e7275-1086-446d-ac3c-346c272d0aa1': { username: 'princeon', role: 'Mods' },
+    'a473f4cf-91af-41a0-9d95-bc3533136185': { username: 'biggibbins', role: 'Jr. Mods' },
+    'c6d6b825-4c64-47c4-94da-d71310faf420': { username: 'count_lucien', role: 'Jr. Mods' }
+});
+
+// Environment admin UUIDs remain supported for temporary/extra access.
+const ENV_ADMIN_UUIDS = (process.env.ADMIN_UUIDS || '').split(',').map(u => u.trim()).filter(Boolean);
+const STAFF_ADMIN_UUIDS = Object.entries(STAFF_ROLES)
+    .filter(([, staff]) => staff.role === 'Developer' || staff.role === 'Admin')
+    .map(([uuid]) => uuid);
+const ADMIN_UUIDS = new Set([...ENV_ADMIN_UUIDS, ...STAFF_ADMIN_UUIDS]);
 
 // Message types that browsers are NOT allowed to send (server-internal only)
 const BLOCKED_BROWSER_TYPES = new Set([
@@ -236,6 +254,40 @@ const inMemoryUserAccounts = new Map(); // minecraft_uuid → { password_hash, m
 // In-memory fallback for user sessions
 const inMemoryUserSessions = new Map(); // session_id_hash → { minecraft_uuid, device_fingerprint_hash, created_at, expires_at, last_active_at, ip_address }
 
+const IN_MEMORY_AUTH_PATH = path.join(__dirname, 'gateway-auth.json');
+
+function saveInMemoryAuthState() {
+    try {
+        const state = {
+            accounts: Array.from(inMemoryUserAccounts.entries()),
+            sessions: Array.from(inMemoryUserSessions.entries())
+        };
+        fs.writeFileSync(IN_MEMORY_AUTH_PATH, JSON.stringify(state, null, 2), 'utf8');
+    } catch (e) {
+        console.error('[Auth] Failed to save fallback authentication state:', e.message);
+    }
+}
+
+function loadInMemoryAuthState() {
+    try {
+        if (!fs.existsSync(IN_MEMORY_AUTH_PATH)) return;
+        const state = JSON.parse(fs.readFileSync(IN_MEMORY_AUTH_PATH, 'utf8'));
+        for (const [uuid, account] of state.accounts || []) {
+            inMemoryUserAccounts.set(uuid, account);
+        }
+        for (const [sessionId, session] of state.sessions || []) {
+            if (session.expires_at > Date.now()) {
+                inMemoryUserSessions.set(sessionId, session);
+            }
+        }
+        console.log(`[Auth] Loaded ${inMemoryUserAccounts.size} account(s) from fallback authentication storage`);
+    } catch (e) {
+        console.error('[Auth] Failed to load fallback authentication state:', e.message);
+    }
+}
+
+loadInMemoryAuthState();
+
 // In-memory fallback for reviews
 const inMemoryReviews = new Map(); // minecraft_uuid → { minecraft_uuid, minecraft_username, rating, description, created_at, updated_at }
 
@@ -270,18 +322,18 @@ function createSqlJsWrapper(sqlDb) {
     saveTimer = setInterval(saveToDisk, 30000);
 
     return {
-        exec: (sql) => sqlDb.run(sql),
+        exec: (sql) => {
+            sqlDb.run(sql);
+            saveToDisk();
+        },
         prepare: (sql) => ({
             run: (...params) => {
                 const stmt = sqlDb.prepare(sql);
                 if (params.length > 0) stmt.bind(params);
                 stmt.step();
                 stmt.free();
-                // Schedule a save after writes
-                if (!saveTimer._pendingSave) {
-                    saveTimer._pendingSave = true;
-                    setTimeout(() => { saveToDisk(); saveTimer._pendingSave = false; }, 1000);
-                }
+                // Persist immediately so new accounts and sessions survive a crash/restart.
+                saveToDisk();
                 return { changes: sqlDb.getRowsModified() };
             },
             get: (...params) => {
@@ -1867,8 +1919,8 @@ async function handleBrowserPasswordAuth(ws, clientId, serverId, clientIp, messa
             return;
         }
 
-        // Password valid — reset failed attempts
-        if (db) { try { db.prepare('UPDATE user_accounts SET failed_attempts = 0, locked_until = 0, last_login_at = ? WHERE minecraft_uuid = ?').run(Date.now(), account.minecraft_uuid); } catch (e) {} }
+        // Password valid — reset failed attempts and persist login.
+        recordUserLogin(account.minecraft_uuid);
 
         // Store pending auth info on browser client
         const browserClient = browserClients.get(clientId);
@@ -2644,7 +2696,7 @@ function handleGlobalPanelConnection(ws, clientIp) {
                         }
 
                         // Success
-                        if (db) { try { db.prepare('UPDATE user_accounts SET failed_attempts = 0, locked_until = 0, last_login_at = ? WHERE minecraft_uuid = ?').run(Date.now(), pwAccount.minecraft_uuid); } catch (e) {} }
+                        recordUserLogin(pwAccount.minecraft_uuid);
 
                         authedUuid = pwAccount.minecraft_uuid;
                         authedUsername = pwAccount.minecraft_username;
@@ -3959,6 +4011,28 @@ function getUserAccount(uuid) {
     return inMemoryUserAccounts.get(uuid) || null;
 }
 
+function recordUserLogin(uuid) {
+    const now = Date.now();
+    if (db) {
+        try {
+            db.prepare('UPDATE user_accounts SET failed_attempts = 0, locked_until = 0, last_login_at = ?, updated_at = ? WHERE minecraft_uuid = ?')
+                .run(now, now, uuid);
+        } catch (e) {
+            console.error('[Auth] Failed to record login:', e.message);
+        }
+    } else {
+        const account = inMemoryUserAccounts.get(uuid);
+        if (account) {
+            account.failed_attempts = 0;
+            account.locked_until = 0;
+            account.last_login_at = now;
+            account.updated_at = now;
+            inMemoryUserAccounts.set(uuid, account);
+            saveInMemoryAuthState();
+        }
+    }
+}
+
 /**
  * Create a new user account.
  */
@@ -3969,13 +4043,19 @@ function createUserAccount(uuid, username, passwordHash) {
             db.prepare(
                 'INSERT INTO user_accounts (minecraft_uuid, minecraft_username, password_hash, created_at, updated_at, failed_attempts, locked_until, device_fingerprints, auto_sign_in) VALUES (?, ?, ?, ?, ?, 0, 0, ?, 1)'
             ).run(uuid, username, passwordHash, now, now, '[]');
+            const saved = db.prepare('SELECT minecraft_uuid FROM user_accounts WHERE minecraft_uuid = ?').get(uuid);
+            if (!saved) {
+                throw new Error('Account was not found after insert');
+            }
         } catch (e) {
             console.error('[Auth] Failed to create user account:', e.message);
-            inMemoryUserAccounts.set(uuid, { minecraft_uuid: uuid, minecraft_username: username, password_hash: passwordHash, created_at: now, updated_at: now, failed_attempts: 0, locked_until: 0, device_fingerprints: '[]', auto_sign_in: 1 });
+            throw e;
         }
     } else {
         inMemoryUserAccounts.set(uuid, { minecraft_uuid: uuid, minecraft_username: username, password_hash: passwordHash, created_at: now, updated_at: now, failed_attempts: 0, locked_until: 0, device_fingerprints: '[]', auto_sign_in: 1 });
+        saveInMemoryAuthState();
     }
+    return true;
 }
 
 // Mojang UUID validation cache (24 hour TTL)
@@ -4040,12 +4120,17 @@ function createSession(uuid, fingerprintHash, ipAddress) {
             db.prepare(
                 'INSERT INTO user_sessions (session_id, minecraft_uuid, device_fingerprint_hash, created_at, expires_at, last_active_at, ip_address) VALUES (?, ?, ?, ?, ?, ?, ?)'
             ).run(sessionId, uuid, fingerprintHash || null, now, expiresAt, now, ipAddress || null);
+            const saved = db.prepare('SELECT session_id FROM user_sessions WHERE session_id = ?').get(sessionId);
+            if (!saved) {
+                throw new Error('Session was not found after insert');
+            }
         } catch (e) {
             console.error('[Auth] Failed to create session:', e.message);
-            inMemoryUserSessions.set(sessionId, { minecraft_uuid: uuid, device_fingerprint_hash: fingerprintHash, created_at: now, expires_at: expiresAt, last_active_at: now, ip_address: ipAddress });
+            throw e;
         }
     } else {
         inMemoryUserSessions.set(sessionId, { minecraft_uuid: uuid, device_fingerprint_hash: fingerprintHash, created_at: now, expires_at: expiresAt, last_active_at: now, ip_address: ipAddress });
+        saveInMemoryAuthState();
     }
 
     return rawToken;
@@ -4294,6 +4379,8 @@ function saveDeviceFingerprint(uuid, fingerprintHash) {
             if (acc) {
                 acc.device_fingerprints = JSON.stringify(fingerprints);
                 acc.updated_at = Date.now();
+                inMemoryUserAccounts.set(uuid, acc);
+                saveInMemoryAuthState();
             }
         }
     }
@@ -4410,12 +4497,7 @@ async function handleLinkLogin(req, res) {
         }
 
         // Update last login
-        if (db) {
-            try {
-                db.prepare('UPDATE user_accounts SET last_login_at = ?, failed_attempts = 0 WHERE minecraft_uuid = ?')
-                    .run(Date.now(), linkCode.minecraft_uuid);
-            } catch (e) {}
-        }
+        recordUserLogin(linkCode.minecraft_uuid);
 
         console.log(`[Auth] ${linkCode.minecraft_username} logged in via link code`);
 
@@ -4514,6 +4596,12 @@ async function handlePasswordLogin(req, res) {
                         db.prepare('UPDATE user_accounts SET failed_attempts = ?, locked_until = ? WHERE minecraft_uuid = ?')
                             .run(failedCount, lockUntil, account.minecraft_uuid);
                     } catch (e) {}
+                } else {
+                    account.failed_attempts = failedCount;
+                    account.locked_until = lockUntil;
+                    account.updated_at = Date.now();
+                    inMemoryUserAccounts.set(account.minecraft_uuid, account);
+                    saveInMemoryAuthState();
                 }
 
                 return jsonResponse(res, 401, { error: 'Invalid username or password' });
@@ -4526,6 +4614,13 @@ async function handlePasswordLogin(req, res) {
                     db.prepare('UPDATE user_accounts SET failed_attempts = 0, locked_until = 0, last_login_at = ? WHERE minecraft_uuid = ?')
                         .run(Date.now(), account.minecraft_uuid);
                 } catch (e) {}
+            } else {
+                account.failed_attempts = 0;
+                account.locked_until = 0;
+                account.last_login_at = Date.now();
+                account.updated_at = account.last_login_at;
+                inMemoryUserAccounts.set(account.minecraft_uuid, account);
+                saveInMemoryAuthState();
             }
 
             // Create session
@@ -4595,6 +4690,7 @@ function handleFingerprintAuth(req, res) {
         // Create session
         const ip = clientIpFromReq(req);
         const sessionToken = createSession(matchedAccount.minecraft_uuid, body.fingerprintHash, ip);
+        recordUserLogin(matchedAccount.minecraft_uuid);
 
         console.log(`[Auth] ${matchedAccount.minecraft_username} auto-signed-in via fingerprint`);
 

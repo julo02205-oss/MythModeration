@@ -5,12 +5,14 @@ This Cloudflare Worker provides license validation for MythModeration dev builds
 ## Deployment
 
 ### Prerequisites
+
 1. Install wrangler CLI: `npm install -g wrangler`
 2. Login to Cloudflare: `wrangler login`
 
 ### Setup Steps
 
 1. **Create KV Namespace:**
+
    ```bash
    wrangler kv:namespace create LICENSE_TOKENS
    wrangler kv:namespace create LICENSE_TOKENS --preview
@@ -19,6 +21,7 @@ This Cloudflare Worker provides license validation for MythModeration dev builds
    Update the `id` and `preview_id` in `wrangler.toml` with the output IDs.
 
 2. **Generate RSA Key Pair:**
+
    ```bash
    # Generate private key
    openssl genrsa -out private_key.pem 2048
@@ -28,6 +31,7 @@ This Cloudflare Worker provides license validation for MythModeration dev builds
    ```
 
 3. **Set Environment Secrets:**
+
    ```bash
    # Set private key (paste entire PEM including headers)
    wrangler secret put PRIVATE_KEY
@@ -37,6 +41,7 @@ This Cloudflare Worker provides license validation for MythModeration dev builds
    ```
 
 4. **Deploy:**
+
    ```bash
    wrangler deploy
    ```
@@ -51,9 +56,11 @@ This Cloudflare Worker provides license validation for MythModeration dev builds
 ## API Endpoints
 
 ### POST /validate
+
 Validate a license token.
 
 **Request:**
+
 ```json
 {
   "token": "uuid-v4",
@@ -64,6 +71,7 @@ Validate a license token.
 ```
 
 **Response (Success):**
+
 ```json
 {
   "valid": true,
@@ -75,6 +83,7 @@ Validate a license token.
 ```
 
 **Response (Error):**
+
 ```json
 {
   "valid": false,
@@ -83,9 +92,11 @@ Validate a license token.
 ```
 
 ### POST /heartbeat
+
 Update license heartbeat (called every 30 mins by plugin).
 
 **Request:**
+
 ```json
 {
   "token": "uuid-v4",
@@ -96,6 +107,7 @@ Update license heartbeat (called every 30 mins by plugin).
 ```
 
 **Response:**
+
 ```json
 {
   "stillValid": true,
@@ -104,9 +116,11 @@ Update license heartbeat (called every 30 mins by plugin).
 ```
 
 ### POST /admin/create
+
 Create a new license token (requires `X-Admin-Secret` header).
 
 **Request:**
+
 ```json
 {
   "maxServers": 1,
@@ -117,6 +131,7 @@ Create a new license token (requires `X-Admin-Secret` header).
 ```
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -126,9 +141,11 @@ Create a new license token (requires `X-Admin-Secret` header).
 ```
 
 ### POST /admin/revoke
+
 Revoke a license token (requires `X-Admin-Secret` header).
 
 **Request:**
+
 ```json
 {
   "token": "uuid-v4"
@@ -136,6 +153,7 @@ Revoke a license token (requires `X-Admin-Secret` header).
 ```
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -144,9 +162,11 @@ Revoke a license token (requires `X-Admin-Secret` header).
 ```
 
 ### GET /admin/list
+
 List all license tokens (requires `X-Admin-Secret` header).
 
 **Response:**
+
 ```json
 {
   "licenses": [

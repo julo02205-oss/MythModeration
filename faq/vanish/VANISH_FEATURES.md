@@ -20,10 +20,12 @@ The level-based visibility system allows staff members to see vanished players b
 #### Permission Format
 
 **Vanish Level:**
+
 - `mythmoderation.vanish.level.<number>` - Sets the player's vanish level
 - Example: `mythmoderation.vanish.level.3` gives vanish level 3
 
 **See Level:**
+
 - `mythmoderation.vanish.see.level.<number>` - Allows seeing vanished players up to that level
 - Example: `mythmoderation.vanish.see.level.2` allows seeing vanished players with level 1 or 2
 - If not set, defaults to `(vanish level - 1)`
@@ -31,17 +33,20 @@ The level-based visibility system allows staff members to see vanished players b
 #### Example Scenarios
 
 **Scenario 1: Moderator vs Admin**
+
 - Moderator has `mythmoderation.vanish.level.1`
 - Admin has `mythmoderation.vanish.level.3`
 - When Moderator vanishes (level 1), Admin can see them
 - When Admin vanishes (level 3), Moderator cannot see them
 
 **Scenario 2: Custom See Level**
+
 - Player has `mythmoderation.vanish.level.2` and `mythmoderation.vanish.see.level.3`
 - They can vanish at level 2
 - They can see vanished players up to level 3
 
 **Scenario 3: Opped Players**
+
 - Opped players automatically get level 100
 - They can see all vanished players regardless of level
 
@@ -124,6 +129,7 @@ vanish:
 #### Example
 
 With `vanish-prefix: '&7[V] '`:
+
 - Normal: `[Admin] Steve`
 - Vanished: `[V] [Admin] Steve`
 
@@ -186,6 +192,7 @@ Comprehensive commands to manage vanished players.
 #### Tab Completion
 
 All commands support tab completion for:
+
 - Subcommands (toggle, enable, disable, player, list)
 - Online player names (respects permissions)
 
@@ -293,6 +300,7 @@ mythmoderation.vanish.see.level.3
 ### Example Permission Setup
 
 **Helper (Level 1 Vanish):**
+
 ```yaml
 permissions:
   - mythmoderation.command.vanish
@@ -300,6 +308,7 @@ permissions:
 ```
 
 **Moderator (Level 2 Vanish, See Level 1):**
+
 ```yaml
 permissions:
   - mythmoderation.command.vanish
@@ -309,6 +318,7 @@ permissions:
 ```
 
 **Admin (Level 3 Vanish, See Level 2):**
+
 ```yaml
 permissions:
   - mythmoderation.command.vanish
@@ -318,6 +328,7 @@ permissions:
 ```
 
 **Owner (Op - Level 100):**
+
 - Automatically gets level 100 from being opped
 - Can see all vanished players
 
@@ -326,6 +337,7 @@ permissions:
 ### Example 1: Setup Staff Hierarchy
 
 **Goal:** Create a 3-tier staff system where:
+
 - Helpers (level 1) can vanish but can't see other vanished staff
 - Mods (level 2) can see vanished helpers
 - Admins (level 3) can see vanished helpers and mods
@@ -360,6 +372,7 @@ vanish:
 ```
 
 **Result:**
+
 - When a staff member types `/vanish`, regular players see: `Steve left the game`
 - When they unvanish, regular players see: `Steve joined the game`
 
@@ -378,6 +391,7 @@ vanish:
 ```
 
 **Result:**
+
 - Vanished players joining/leaving don't trigger EssentialsX messages
 - Works alongside fake messages if enabled
 
@@ -396,6 +410,7 @@ vanish:
 ```
 
 **Result:**
+
 - Normal: `[Admin] Steve: hello`
 - Vanished: `[V] [Admin] Steve: hello`
 
@@ -430,12 +445,14 @@ List<Player> visible = vanishManager.getVisibleVanishedPlayers(observer);
 ### Classes
 
 **Core Classes:**
+
 - `VanishManager` - Main vanish logic with level-based visibility
 - `VanishLevel` - Handles level calculations and visibility checks
 - `VanishPluginHookManager` - Manages plugin integration hooks
 - `VanishCommand` - Command handler with all subcommands
 
 **Plugin Hooks:**
+
 - `VanishPluginHook` - Interface for plugin hooks
 - `AbstractVanishPluginHook` - Base implementation
 - `EssentialsXHook` - EssentialsX integration
@@ -468,12 +485,14 @@ If you were using the basic `/vanish` command:
 ### From Other Vanish Plugins
 
 **From SuperVanish/PremiumVanish:**
+
 1. Remove the old plugin
 2. Configure MythModeration vanish settings
 3. Set up level-based permissions if desired
 4. Enable plugin hooks if you use EssentialsX/custom join messages
 
 **Advantages:**
+
 - No external dependencies (no ProtocolLib needed)
 - More powerful level-based visibility
 - Better integration with MythModeration punishment system
@@ -484,6 +503,7 @@ If you were using the basic `/vanish` command:
 ### Issue: Staff can't see each other when vanished
 
 **Solution:** Grant appropriate see level permissions:
+
 ```bash
 lp user <player> permission set mythmoderation.vanish.see.level.X
 ```
@@ -491,6 +511,7 @@ lp user <player> permission set mythmoderation.vanish.see.level.X
 ### Issue: Fake messages not working
 
 **Check:**
+
 1. Is `fake-messages.enabled` set to `true`?
 2. Are the message formats correct?
 3. Are staff members seeing the messages? (They shouldn't)
@@ -498,6 +519,7 @@ lp user <player> permission set mythmoderation.vanish.see.level.X
 ### Issue: Plugin hook not working
 
 **Check:**
+
 1. Is the target plugin installed?
 2. Is the hook enabled in config?
 3. Check console for "[VanishHook]" messages
@@ -506,6 +528,7 @@ lp user <player> permission set mythmoderation.vanish.see.level.X
 ### Issue: LuckPerms prefix not applying
 
 **Check:**
+
 1. Is LuckPerms installed?
 2. Is `luckperms.enabled` set to `true`?
 3. Check console for prefix application messages
@@ -514,7 +537,8 @@ lp user <player> permission set mythmoderation.vanish.see.level.X
 ## Support
 
 For issues or questions:
-- GitHub: https://github.com/mythmoderation/mythmoderation
+
+- GitHub: <https://github.com/mythmoderation/mythmoderation>
 - Documentation: See VANISH_API.md for detailed API info
 
 ---

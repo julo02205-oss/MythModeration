@@ -5,6 +5,7 @@ MythModeration provides comprehensive history tracking for players, commands, an
 ## Overview
 
 The History API allows you to:
+
 - Query punishment history for players
 - Track command execution history
 - View activity logs and automod triggers
@@ -13,6 +14,7 @@ The History API allows you to:
 ## In-Game Commands
 
 ### /history (or /punishments)
+
 View a player's punishment history.
 
 ```
@@ -24,6 +26,7 @@ View a player's punishment history.
 **Permissions:** `mythmoderation.history`
 
 ### /staffhistory
+
 View punishments issued by a specific staff member.
 
 ```
@@ -33,6 +36,7 @@ View punishments issued by a specific staff member.
 **Permissions:** `mythmoderation.staffhistory`
 
 ### /iphistory
+
 View punishment history for an IP address.
 
 ```
@@ -42,6 +46,7 @@ View punishment history for an IP address.
 **Permissions:** `mythmoderation.iphistory`
 
 ### /namehistory
+
 View all known usernames for a player.
 
 ```
@@ -51,6 +56,7 @@ View all known usernames for a player.
 **Permissions:** `mythmoderation.namehistory`
 
 ### /cmdhistory
+
 View command execution history for a player.
 
 ```
@@ -68,6 +74,7 @@ The web panel uses WebSocket messages to retrieve history data.
 Request player details including punishment history.
 
 **Request:**
+
 ```json
 {
   "type": "GET_PLAYER_DETAILS",
@@ -78,6 +85,7 @@ Request player details including punishment history.
 ```
 
 **Response:**
+
 ```json
 {
   "type": "PLAYER_DETAILS",
@@ -108,6 +116,7 @@ Request player details including punishment history.
 Retrieve recent punishments with filtering.
 
 **Request:**
+
 ```json
 {
   "type": "GET_PUNISHMENTS",
@@ -120,6 +129,7 @@ Retrieve recent punishments with filtering.
 ```
 
 **Response:**
+
 ```json
 {
   "type": "PUNISHMENTS_DATA",
@@ -146,6 +156,7 @@ Retrieve recent punishments with filtering.
 Retrieve paginated command history.
 
 **Request:**
+
 ```json
 {
   "type": "GET_COMMAND_HISTORY",
@@ -158,6 +169,7 @@ Retrieve paginated command history.
 ```
 
 **Response:**
+
 ```json
 {
   "type": "COMMAND_HISTORY_DATA",
@@ -175,6 +187,7 @@ Retrieve paginated command history.
 Retrieve paginated automod trigger logs.
 
 **Request:**
+
 ```json
 {
   "type": "GET_AUTOMOD_LOGS",
@@ -187,6 +200,7 @@ Retrieve paginated automod trigger logs.
 ```
 
 **Response:**
+
 ```json
 {
   "type": "AUTOMOD_LOGS_DATA",
@@ -263,7 +277,7 @@ Use `-1` to keep logs forever, or any positive number for days to retain.
 The activity log tracks the following types:
 
 | Type | Description |
-|------|-------------|
+| ------ | ------------- |
 | COMMAND | Command execution |
 | CHAT | Chat messages |
 | PUNISHMENT_BAN | Ban issued |

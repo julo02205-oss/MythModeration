@@ -19,12 +19,14 @@ MythModeration implements **packet-level vanishing** with **plugin API filtering
 ### 1. Packet-Level Filtering (Network Layer)
 
 When a player vanishes:
+
 1. Their **entity ID** is added to a vanished set
 2. **All online players** get a Netty packet filter injected into their connection
 3. The filter **intercepts 37 packet types** that could reveal the vanished player
 4. Packets are **blocked** for non-staff, **allowed** for staff with permission
 
 **Filtered packet types include:**
+
 - Spawn packets (player appearance)
 - Movement packets (walking, turning, teleporting)
 - Animation packets (arm swing, hurt, death)
@@ -38,11 +40,13 @@ When a player vanishes:
 ### 2. Plugin API Protection (Application Layer)
 
 **Event Filtering:**
+
 - Join/quit messages are silenced for vanished players
 - Server list ping shows accurate player count (excludes vanished)
 - Events are modified before reaching other plugins
 
 **API Whitelist:**
+
 - By default, vanished players are hidden from **ALL plugins**
 - Plugins can be whitelisted in config to detect vanished players
 - MythModeration itself always has full access
@@ -52,6 +56,7 @@ When a player vanishes:
 **Supported versions: Minecraft 1.17 - 1.21+**
 
 The system automatically detects:
+
 - Minecraft version and NMS mappings
 - Server type (Spigot/Paper/Folia)
 - Packet structure variations between versions
@@ -200,6 +205,7 @@ This will log every filtered packet (very verbose - use sparingly).
 ### Classes
 
 **Core Packet System:**
+
 - `PacketVanishInjector` - Manages filter injection into player channels
 - `VanishPacketFilter` - Netty handler that filters packets
 - `PacketReflectionCache` - Caches NMS reflection lookups
@@ -207,10 +213,12 @@ This will log every filtered packet (very verbose - use sparingly).
 - `MinecraftVersion` - Version detection and compatibility
 
 **API & Events:**
+
 - `VanishAPI` - Public API for plugins
 - `VanishEventFilter` - Filters Bukkit events for plugins
 
 **Integration:**
+
 - `VanishManager` - Enhanced with packet filtering
 - `Settings` - Configuration management
 - `MythModeration` - Main plugin class with API accessor
@@ -218,11 +226,13 @@ This will log every filtered packet (very verbose - use sparingly).
 ### Performance
 
 **Benchmarks** (estimated):
+
 - Packet inspection: ~50-100 nanoseconds per packet
 - Memory overhead: ~2KB per online player
 - CPU impact: <1% with 50 players, <2% with 100 players
 
 **Optimizations:**
+
 - All reflection cached at startup
 - Fast Set lookups for entity IDs (O(1))
 - Permission checks cached per filter
@@ -231,7 +241,7 @@ This will log every filtered packet (very verbose - use sparingly).
 ### Version Compatibility
 
 | Minecraft Version | Support | Notes |
-|------------------|---------|-------|
+| ------------------ | --------- | ------- |
 | 1.21.x | ✅ Full | Primary target |
 | 1.20.x | ✅ Full | Tested |
 | 1.19.x | ✅ Full | Damage packets added in 1.19.3+ |
@@ -257,11 +267,13 @@ This will log every filtered packet (very verbose - use sparingly).
 ```
 
 **Causes:**
+
 - Unsupported Minecraft version (pre-1.17)
 - Modified server JAR with obfuscation changes
 - No players online during initialization
 
 **Solutions:**
+
 - Ensure 1.17+ Minecraft version
 - Wait for a player to join (reflection initializes lazily)
 - Check for conflicting plugins manipulating NMS
@@ -271,6 +283,7 @@ This will log every filtered packet (very verbose - use sparingly).
 **This is expected behavior**. By default, plugins can detect vanished players through the Bukkit API.
 
 **Solutions:**
+
 1. Ask plugin developers to use MythModeration VanishAPI
 2. Remove the plugin from the whitelist (if it's there)
 3. Request the plugin add MythModeration support
@@ -278,11 +291,13 @@ This will log every filtered packet (very verbose - use sparingly).
 ### Performance issues
 
 **Symptoms:**
+
 - TPS drops when players vanish
 - High CPU usage
 - Lag spikes
 
 **Solutions:**
+
 1. Disable debug mode: `debug-packet-filtering: false`
 2. Check for excessive vanished players (>10 vanished with 100+ online)
 3. Profile with Spark or Timings to confirm it's vanish-related
@@ -291,7 +306,7 @@ This will log every filtered packet (very verbose - use sparingly).
 ## Comparison with Other Vanish Plugins
 
 | Feature | MythModeration | SuperVanish | PremiumVanish | Essentials |
-|---------|---------|-------------|---------------|------------|
+| --------- | --------- | ------------- | --------------- | ------------ |
 | Packet-level filtering | ✅ 37 types | ❌ No | ⚠️ Limited | ❌ No |
 | Plugin API hiding | ✅ Yes | ❌ No | ❌ No | ❌ No |
 | Multi-version (1.17-1.21+) | ✅ Yes | ⚠️ Limited | ⚠️ Limited | ✅ Yes |
@@ -306,11 +321,13 @@ This will log every filtered packet (very verbose - use sparingly).
 Developed by MythModeration for MythModeration.
 
 **Packet filtering inspired by:**
+
 - ProtocolLib's packet manipulation
 - Paper's Netty integration patterns
 - GrimAC's reflection techniques
 
 **With thanks to:**
+
 - Minecraft community for NMS documentation
 - Paper team for excellent APIs
 - Players who tested and provided feedback

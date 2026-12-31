@@ -29,6 +29,7 @@ Welcome to the MythModeration dev build testing program! This guide covers every
 4. Configure to your liking (see below), then `/myths reload`
 
 **Dependencies (optional but recommended):**
+
 - [LuckPerms](https://luckperms.net/) - For rank display, permission management, and web panel rank sync
 - An anticheat plugin (Grim, Vulcan, Matrix, etc.) - MythModeration auto-detects and integrates
 
@@ -39,6 +40,7 @@ Welcome to the MythModeration dev build testing program! This guide covers every
 The main config is at `plugins/MythModeration/config.yml`. Key sections:
 
 ### General
+
 ```yaml
 general:
   language: en_US          # en_US, es_ES, de_DE, fr_FR, pt_BR, zh_CN
@@ -47,6 +49,7 @@ general:
 ```
 
 ### Web Panel
+
 ```yaml
 webpanel:
   enabled: true            # Enable the staff web panel
@@ -56,6 +59,7 @@ webpanel:
 ```
 
 ### Gateway (Easy Panel Access)
+
 ```yaml
 gateway:
   enabled: true            # Connects to admin.originascendants.com
@@ -64,6 +68,7 @@ gateway:
 ```
 
 ### Database
+
 ```yaml
 database:
   type: sqlite             # sqlite or mysql
@@ -76,6 +81,7 @@ database:
 ```
 
 ### Anticheat Integration
+
 ```yaml
 anticheat:
   auto-detect: true        # Automatically hooks into installed anticheats
@@ -88,6 +94,7 @@ anticheat:
 ```
 
 ### Warning Escalation
+
 ```yaml
 warnings:
   default-expiry: 30d
@@ -111,6 +118,7 @@ warnings:
 ```
 
 ### Vanish
+
 ```yaml
 vanish:
   hide-from-tablist: true
@@ -123,6 +131,7 @@ vanish:
 ```
 
 ### Replay System
+
 ```yaml
 replay:
   enabled: true
@@ -147,11 +156,13 @@ replay:
 ### Connecting to the Web Panel
 
 **Option A: Via Gateway (Recommended)**
+
 - Ensure `gateway.enabled: true` in config
 - The panel URL will be: `admin.originascendants.com/{your-server-id}/`
 - Your server ID is logged on startup: `[MythModeration] [Identity] Server ID: abc1def2`
 
 **Option B: Direct Access**
+
 - Ensure `webpanel.enabled: true` and port 8080 is accessible
 - Visit `http://your-server-ip:8080`
 - Authenticate with your token from `/myths gettoken`
@@ -163,7 +174,7 @@ replay:
 ### Punishment Commands
 
 | Command | Permission | Description |
-|---------|-----------|-------------|
+| --------- | ----------- | ------------- |
 | `/ban <player> [duration] [reason]` | `mythmoderation.ban` | Ban a player (no duration = permanent) |
 | `/tempban <player> <duration> [reason]` | `mythmoderation.tempban` | Temporary ban (duration required) |
 | `/mute <player> [duration] [reason]` | `mythmoderation.mute` | Mute a player |
@@ -177,7 +188,7 @@ replay:
 ### Unpunishment Commands
 
 | Command | Permission | Description |
-|---------|-----------|-------------|
+| --------- | ----------- | ------------- |
 | `/unban <player\|caseId> [reason]` | `mythmoderation.unban` | Remove a ban |
 | `/unmute <player\|caseId> [reason]` | `mythmoderation.unmute` | Remove a mute |
 | `/unwarn <player\|caseId> [reason]` | `mythmoderation.unwarn` | Remove a warning |
@@ -186,7 +197,7 @@ replay:
 ### Check & History Commands
 
 | Command | Permission | Description |
-|---------|-----------|-------------|
+| --------- | ----------- | ------------- |
 | `/check <player>` | `mythmoderation.check` | View comprehensive player info panel |
 | `/checkban <player\|caseId>` | `mythmoderation.checkban` | Check if player is banned |
 | `/checkmute <player\|caseId>` | `mythmoderation.checkmute` | Check if player is muted |
@@ -199,7 +210,7 @@ replay:
 ### IP & Account Commands
 
 | Command | Permission | Description |
-|---------|-----------|-------------|
+| --------- | ----------- | ------------- |
 | `/dupeip <player\|ip>` | `mythmoderation.dupeip` | Find alt accounts sharing IPs |
 | `/iphistory <player>` | `mythmoderation.iphistory` | View IP history |
 | `/ipreport` | `mythmoderation.ipreport` | Show duplicate IPs among online players |
@@ -210,7 +221,7 @@ replay:
 ### Staff Tools
 
 | Command | Permission | Description |
-|---------|-----------|-------------|
+| --------- | ----------- | ------------- |
 | `/staffchat <message>` (or `/sc`) | `mythmoderation.staffchat` | Staff-only chat channel |
 | `/vanish` (or `/v`) | `mythmoderation.vanish` | Toggle vanish mode |
 | `/watchlist [add\|remove\|list\|note] [player]` | `mythmoderation.command.watchlist` | Manage suspicious players |
@@ -223,7 +234,7 @@ replay:
 ### Admin Commands
 
 | Command | Permission | Description |
-|---------|-----------|-------------|
+| --------- | ----------- | ------------- |
 | `/myths reload` | `mythmoderation.reload` | Reload configuration |
 | `/myths connect` | `mythmoderation.webpanel` | Get quick 30-min web panel link |
 | `/myths gettoken` | `mythmoderation.webpanel` | Generate permanent panel token |
@@ -241,7 +252,7 @@ replay:
 Most punishment commands support these flags:
 
 | Flag | Permission | Description |
-|------|-----------|-------------|
+| ------ | ----------- | ------------- |
 | `-s` | `mythmoderation.notify.silent` | Silent (staff-only notification) |
 | `-S` | `mythmoderation.extrasilent` | Extra-silent (no notifications at all) |
 | `-g` | `mythmoderation.server.global` | Global (all servers on network) |
@@ -252,7 +263,7 @@ Most punishment commands support these flags:
 ### Duration Format
 
 | Unit | Example | Meaning |
-|------|---------|---------|
+| ------ | --------- | --------- |
 | `s` | `30s` | 30 seconds |
 | `m` | `10m` | 10 minutes |
 | `h` | `2h` | 2 hours |
@@ -271,6 +282,7 @@ Most punishment commands support these flags:
 ### Quick Setup (LuckPerms)
 
 **Helper/Trial Mod:**
+
 ```
 /lp group helper permission set mythmoderation.warn true
 /lp group helper permission set mythmoderation.kick true
@@ -282,6 +294,7 @@ Most punishment commands support these flags:
 ```
 
 **Moderator:**
+
 ```
 /lp group moderator permission set mythmoderation.ban true
 /lp group moderator permission set mythmoderation.mute true
@@ -304,6 +317,7 @@ Most punishment commands support these flags:
 ```
 
 **Senior Moderator:**
+
 ```
 /lp group seniormod permission set mythmoderation.command.* true
 /lp group seniormod permission set mythmoderation.notify.* true
@@ -312,6 +326,7 @@ Most punishment commands support these flags:
 ```
 
 **Administrator:**
+
 ```
 /lp group admin permission set mythmoderation.* true
 ```
@@ -319,7 +334,7 @@ Most punishment commands support these flags:
 ### Wildcard Permissions
 
 | Permission | Description |
-|------------|-------------|
+| ------------ | ------------- |
 | `mythmoderation.*` | Everything |
 | `mythmoderation.command.*` | All commands |
 | `mythmoderation.notify.*` | All staff notifications |
@@ -337,7 +352,7 @@ Most punishment commands support these flags:
 ### Bypass Permissions
 
 | Permission | Description |
-|------------|-------------|
+| ------------ | ------------- |
 | `mythmoderation.bypass.mute` | Chat while muted |
 | `mythmoderation.bypass.slowmode` | Bypass chat slowmode |
 | `mythmoderation.bypass.chatdisable` | Chat when globally disabled |
@@ -346,7 +361,7 @@ Most punishment commands support these flags:
 ### Notification Permissions
 
 | Permission | Description |
-|------------|-------------|
+| ------------ | ------------- |
 | `mythmoderation.notify.punishments` | See punishment broadcasts |
 | `mythmoderation.notify.automod` | See automod trigger alerts |
 | `mythmoderation.notify.anticheat` | See anticheat violation alerts |
@@ -356,7 +371,7 @@ Most punishment commands support these flags:
 ### Vanish Permissions
 
 | Permission | Description |
-|------------|-------------|
+| ------------ | ------------- |
 | `mythmoderation.vanish` | Toggle vanish |
 | `mythmoderation.vanish.others` | Vanish other players |
 | `mythmoderation.vanish.level.<n>` | Vanish at level N |
@@ -374,7 +389,7 @@ Most punishment commands support these flags:
 These control which config sections staff can edit in the web panel:
 
 | Permission | Config Section |
-|------------|---------------|
+| ------------ | --------------- |
 | `mythmoderation.admin.warnings` | Warning settings |
 | `mythmoderation.admin.mutes` | Mute settings |
 | `mythmoderation.admin.lockdown` | Server lockdown |
@@ -390,7 +405,7 @@ These control which config sections staff can edit in the web panel:
 Staff can configure each alert type (Everyone / Watchlist Only / Off) in the settings GUI:
 
 | Permission | Alert Type |
-|------------|-----------|
+| ------------ | ----------- |
 | `mythmoderation.alerts.ban` | Ban alerts |
 | `mythmoderation.alerts.kick` | Kick alerts |
 | `mythmoderation.alerts.mute` | Mute alerts |
@@ -410,6 +425,7 @@ Staff can configure each alert type (Everyone / Watchlist Only / Off) in the set
 The web panel is a browser-based staff interface for managing your server.
 
 ### Features
+
 - Real-time dashboard with online players, punishments, and server stats
 - Issue punishments directly from the browser
 - View player profiles, history, IPs, and alt accounts
@@ -441,30 +457,39 @@ The web panel is a browser-based staff interface for managing your server.
 ## Features
 
 ### Punishment Templates
+
 Create reusable punishment presets with escalating severity. Templates auto-escalate based on how many times a player has been punished for the same category.
 
 ### Automod
+
 Configure automatic chat filters with regex patterns, word lists, and actions. Manage via `/myths automod` GUI or the web panel.
 
 ### Replay System
+
 Record and replay player actions (movement, block breaks, combat). Recordings can trigger automatically from anticheat alerts or watchlist status. Uses Citizens NPCs for playback.
 
 ### Vanish System
+
 Full vanish with packet-level hiding, level-based visibility hierarchy, silent containers, spectator mode toggle, and granular action permissions.
 
 ### Disguise System
+
 Disguise as other players with custom names, skins, and ranks. Integrates with LuckPerms for rank selection.
 
 ### Activity Logging
+
 Comprehensive logging of chat, commands, signs, items, sessions, and more. Searchable via `/log` command with filters.
 
 ### Evidence System
+
 Attach files, screenshots, and activity log entries to punishments as evidence. Configurable requirements and file size limits.
 
 ### Player Portal
+
 Players can view their own punishment details at a unique URL generated by `/myths portal`. Shows punishment reason, duration, evidence, and appeal info.
 
 ### Anticheat Integration
+
 Auto-detects and hooks into Grim, Vulcan, Matrix, Spartan, NCP, Themis, FoxAddition, and LightAC. Rebrands alerts to MythModeration format with configurable thresholds.
 
 ---

@@ -16,7 +16,7 @@ The current verified build dependency is Paper 1.21.1 API. Minecraft 26.3 suppor
 ## Commands
 
 | Command | Permission | Description |
-|---|---|---|
+| --- | --- | --- |
 | `/ban <player> <reason>` | `mythmoderation.command.ban` | Permanently ban a player |
 | `/tempban <player> <duration> <reason>` | `mythmoderation.command.tempban` | Temporarily ban a player |
 | `/unban <player>` | `mythmoderation.command.unban` | Revoke a ban |

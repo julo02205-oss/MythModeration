@@ -60,7 +60,7 @@ api.setSpamConfig(newConfig);
 ### Configuration Parameters
 
 | Parameter | Type | Default | Description |
-|-----------|------|---------|-------------|
+| ----------- | ------ | --------- | ------------- |
 | `messageCount` | int | 3 | Messages allowed before flagging |
 | `timeWindowSeconds` | int | 5 | Time window in seconds |
 | `detectSimilar` | boolean | true | Block similar/duplicate messages |
@@ -181,7 +181,7 @@ String regexRuleId = api.createRule("IP Address Filter")
 ### RuleBuilder Methods
 
 | Method | Description |
-|--------|-------------|
+| -------- | ------------- |
 | `type(RuleType)` | Set rule type (WORD_FILTER or NICKNAME) |
 | `description(String)` | Set rule description |
 | `phrases(List<String>)` | Set all phrases to filter |
@@ -200,7 +200,7 @@ String regexRuleId = api.createRule("IP Address Filter")
 ### FilterMode Options
 
 | Mode | Description |
-|------|-------------|
+| ------ | ------------- |
 | `CONTAINS_PHRASE` | Match if message contains phrase anywhere |
 | `EXACT_MESSAGE` | Match only if entire message equals phrase |
 | `REGEX` | Use regular expression matching |
@@ -208,7 +208,7 @@ String regexRuleId = api.createRule("IP Address Filter")
 ### FlagAction Options
 
 | Action | Description |
-|--------|-------------|
+| -------- | ------------- |
 | `BLOCK` | Block the message entirely |
 | `WARN` | Allow but warn the player |
 | `MODIFY` | Modify the message (censor) |
@@ -320,7 +320,7 @@ api.setAutoPunishment("ruleId", null);
 ### Punishment Types
 
 | Type | Description |
-|------|-------------|
+| ------ | ------------- |
 | `WARN` | Issue a warning |
 | `MUTE` | Temporarily mute the player |
 | `KICK` | Kick from server |
@@ -655,7 +655,7 @@ public class MyPlugin extends JavaPlugin implements Listener {
 ## Rule Types Reference
 
 | Type | Description | Built-in |
-|------|-------------|----------|
+| ------ | ------------- | ---------- |
 | `SPAM_PROTECTION` | Blocks rapid/duplicate messages | Yes |
 | `CAPS_FILTER` | Converts excessive caps to lowercase | Yes |
 | `LINK_FILTER` | Blocks URLs and IP addresses | Yes |

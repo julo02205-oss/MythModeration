@@ -7,18 +7,21 @@ Routes web panel traffic between browsers and Minecraft servers.
 The easiest way to start the gateway on Windows is using the provided startup scripts:
 
 ### Method 1: Double-Click (Easiest)
+
 1. Navigate to the project root: `C:\projects\MythModeration\`
 2. Double-click `start-gateway.bat`
 3. Wait for the tunnel URL to appear
 4. Copy the tunnel URL shown in the console
 
 ### Method 2: PowerShell Script
+
 ```powershell
 cd C:\projects\MythModeration
 .\start-gateway.ps1
 ```
 
 The script will:
+
 - ✓ Check Node.js is installed
 - ✓ Check cloudflared is installed
 - ✓ Start the gateway server on port 3000
@@ -27,6 +30,7 @@ The script will:
 - ✓ Keep both services running until you press Ctrl+C
 
 **Example Output:**
+
 ```
 ============================================
   Gateway is Live!
@@ -48,6 +52,7 @@ Press Ctrl+C to stop both services...
 ## Manual Quick Start
 
 ### Prerequisites
+
 - Node.js 18+ installed ([download](https://nodejs.org))
 - (Optional) Cloudflare account for tunnel
 
@@ -68,9 +73,10 @@ Gateway runs on port 3000 by default.
 
 ### 3. Test It
 
-Open browser: http://localhost:3000/health
+Open browser: <http://localhost:3000/health>
 
 You should see:
+
 ```json
 {
   "status": "ok",
@@ -107,7 +113,7 @@ Browser (Staff Panel)                    Minecraft Server
 ## Endpoints
 
 | Endpoint | Purpose |
-|----------|---------|
+| ---------- | --------- |
 | `GET /health` | Health check (JSON) |
 | `GET /api/servers` | List connected servers |
 | `GET /api/server/{id}` | Check if server exists |
@@ -119,6 +125,7 @@ Browser (Staff Panel)                    Minecraft Server
 ### MC Server → Gateway
 
 **Registration:**
+
 ```json
 {
   "type": "register",
@@ -130,6 +137,7 @@ Browser (Staff Panel)                    Minecraft Server
 ```
 
 **Heartbeat (every 30s):**
+
 ```json
 {
   "type": "heartbeat",
@@ -138,6 +146,7 @@ Browser (Staff Panel)                    Minecraft Server
 ```
 
 **Response to browser:**
+
 ```json
 {
   "type": "panel_response",
@@ -147,6 +156,7 @@ Browser (Staff Panel)                    Minecraft Server
 ```
 
 **Broadcast to all browsers:**
+
 ```json
 {
   "type": "broadcast",
@@ -157,6 +167,7 @@ Browser (Staff Panel)                    Minecraft Server
 ### Browser → Gateway
 
 Any message sent is forwarded to the MC server with `clientId` attached:
+
 ```json
 {
   "type": "request_players",
@@ -167,6 +178,7 @@ Any message sent is forwarded to the MC server with `clientId` attached:
 ### Gateway → Browser
 
 **Connection successful:**
+
 ```json
 {
   "type": "connected",
@@ -176,6 +188,7 @@ Any message sent is forwarded to the MC server with `clientId` attached:
 ```
 
 **Server disconnected:**
+
 ```json
 {
   "type": "server_disconnected",
@@ -184,6 +197,7 @@ Any message sent is forwarded to the MC server with `clientId` attached:
 ```
 
 **Error:**
+
 ```json
 {
   "type": "error",
@@ -201,9 +215,32 @@ Set via environment variables:
 | `PORT` | 3000 | Server port |
 
 Example:
+
 ```bash
 PORT=8080 npm start
 ```
+
+## Staff Roles
+
+The gateway contains the current staff-role map in `gateway.js`. Developer and Admin UUIDs
+are authorized for gateway admin access; Mods and Jr. Mods are documented in the map but
+do not receive gateway admin access.
+
+| Role | Minecraft Username | UUID |
+| ------ | -------------------- | ------ |
+| Developer | iJinhsi_ | `aec1c645-d325-449a-bf1d-d9e28865c3a8` |
+| Admin | ScarletRevera | `4e026e99-5d25-4c18-8358-2d77e4aa55df` |
+| Admin | spn_423 | `381f7ccc-79f8-4d15-a09a-67810605ce2e` |
+| Admin | zynel_0 | `2c8a1eb8-067a-4590-b811-dd5a673e3cb5` |
+| Mods | 0oRainyDayso0 | `7f751298-e514-4829-9c46-8ea14b730c33` |
+| Mods | Addison_berk | `8b532c06-c863-4118-b0a9-5b91766f2de7` |
+| Mods | WeirdRacoon | `9cbff550-67ec-446f-872e-f57729a9ad60` |
+| Mods | princeon | `8f3e7275-1086-446d-ac3c-346c272d0aa1` |
+| Jr. Mods | biggibbins | `a473f4cf-91af-41a0-9d95-bc3533136185` |
+| Jr. Mods | count_lucien | `c6d6b825-4c64-47c4-94da-d71310faf420` |
+
+`ADMIN_UUIDS` remains available for extra temporary admin UUIDs. It is merged with the
+Developer/Admin UUIDs from the staff map.
 
 ## Exposing to Internet
 
@@ -215,16 +252,19 @@ PORT=8080 npm start
    - Linux: Download from [releases](https://github.com/cloudflare/cloudflared/releases)
 
 2. Login to Cloudflare:
+
    ```bash
    cloudflared tunnel login
    ```
 
 3. Create tunnel:
+
    ```bash
    cloudflared tunnel create mythmoderation-gateway
    ```
 
 4. Create config file `~/.cloudflared/config.yml`:
+
    ```yaml
    tunnel: <your-tunnel-id>
    credentials-file: ~/.cloudflared/<your-tunnel-id>.json
@@ -238,6 +278,7 @@ PORT=8080 npm start
    ```
 
 5. Run tunnel:
+
    ```bash
    cloudflared tunnel run mythmoderation-gateway
    ```
@@ -258,6 +299,7 @@ Note: You'll also need SSL (Let's Encrypt) for production.
 ### Linux (systemd)
 
 Create `/etc/systemd/system/mythmoderation-gateway.service`:
+
 ```ini
 [Unit]
 Description=MythModeration Gateway Server
@@ -276,6 +318,7 @@ WantedBy=multi-user.target
 ```
 
 Enable and start:
+
 ```bash
 sudo systemctl enable mythmoderation-gateway
 sudo systemctl start mythmoderation-gateway
@@ -284,6 +327,7 @@ sudo systemctl start mythmoderation-gateway
 ### Windows
 
 Use [NSSM](https://nssm.cc/) or PM2:
+
 ```bash
 npm install -g pm2
 pm2 start gateway.js --name mythmoderation-gateway
@@ -303,6 +347,7 @@ pm2 startup  # Follow instructions to enable auto-start
 ## Development
 
 Run with auto-reload:
+
 ```bash
 npm run dev
 ```
@@ -310,6 +355,7 @@ npm run dev
 ## Logs
 
 Gateway logs to stdout. Key events:
+
 - `[Server] abc12345 registered: My Server` - MC server connected
 - `[Server] abc12345 disconnected` - MC server disconnected
 - `[Browser] client_xyz connected to server abc12345` - Browser connected
@@ -318,16 +364,19 @@ Gateway logs to stdout. Key events:
 ## Troubleshooting
 
 ### "Server not found" error
+
 - MC server hasn't connected to gateway yet
 - Check MC server logs for gateway connection errors
 - Verify server ID is correct (8 characters, case-insensitive)
 
 ### Frequent disconnections
+
 - Check network stability
 - Increase heartbeat timeout in gateway.js
 - Check for firewall interference
 
 ### Can't connect from MC server
+
 - Ensure gateway URL is correct in plugin config
 - Check firewall allows outbound WebSocket connections
 - Try connecting to gateway health endpoint first

@@ -9,6 +9,7 @@ This document describes the complete moderation command system for MythModeratio
 ### 1. Core Utilities
 
 #### **FlagParser** (`util/FlagParser.java`)
+
 - Parses command flags from arguments
 - Supports short flags: `-s`, `-I`, `-g`, etc.
 - Supports long flags: `--delete`, `--sender=value`, etc.
@@ -17,6 +18,7 @@ This document describes the complete moderation command system for MythModeratio
 - Provides convenience methods for all flag types
 
 #### **TargetResolver** (`util/TargetResolver.java`)
+
 - Resolves multiple target formats:
   - Player names (online/offline)
   - UUIDs (32 or 36 character format)
@@ -26,22 +28,26 @@ This document describes the complete moderation command system for MythModeratio
 - Handles UUID lookup for offline players
 
 #### **DurationParser** (`util/DurationParser.java`)
+
 - Supports time units: `s`, `m`, `h`, `d`, `w`, `mo`, `y`
 - Example: `1y6mo2w3d` = 1 year, 6 months, 2 weeks, 3 days
 - Handles "permanent" keyword for indefinite punishments
 
 #### **PunishmentContext** (`commands/moderation/base/PunishmentContext.java`)
+
 - Builder pattern for punishment command context
 - Holds target, flags, duration, reason, executor information
 - Provides convenient accessor methods for all context data
 
 #### **PunishmentCommandBase** (`commands/moderation/base/PunishmentCommandBase.java`)
+
 - Base class for all punishment commands
 - Provides common flag permission checking
 - Reduces code duplication across commands
 - Handles console-only flag validation
 
 #### **TabCompletionHelper** (`commands/moderation/base/TabCompletionHelper.java`)
+
 - Provides reusable tab completion for punishment commands
 - Suggests player names, durations, flags
 - Supports custom completion providers
@@ -49,6 +55,7 @@ This document describes the complete moderation command system for MythModeratio
 ### 2. Completed Punishment Commands
 
 #### Core Punishment Commands
+
 - ✅ **BanCommand** - `/ban <player> [duration] [reason] [flags]`
   - Permanent or temporary bans
   - Supports all standard flags
@@ -63,6 +70,7 @@ This document describes the complete moderation command system for MythModeratio
   - Removes player from server with message
 
 #### Temporary Punishment Variants
+
 - ✅ **TempBanCommand** - `/tempban <player> <duration> [reason] [flags]`
   - Requires duration parameter
   - Convenient shorthand for temporary bans
@@ -71,6 +79,7 @@ This document describes the complete moderation command system for MythModeratio
   - Convenient shorthand for temporary mutes
 
 #### IP-Based Punishment Commands
+
 - ✅ **IPBanCommand** - `/ipban <player> [duration] [reason] [flags]`
   - Bans both UUID and IP address
   - Alias: `/banip`, `/ban-ip`
@@ -79,6 +88,7 @@ This document describes the complete moderation command system for MythModeratio
   - Alias: `/muteip`
 
 #### Unpunishment Commands
+
 - ✅ **UnbanCommand** - `/unban <player|id> [reason] [flags]`
   - Removes active bans
   - Supports target by player name, UUID, or punishment ID
@@ -88,6 +98,7 @@ This document describes the complete moderation command system for MythModeratio
   - Removes warnings
 
 #### Template-Based GUI Command
+
 - ✅ **PunishCommand** - `/punish [player]`
   - Opens GUI for selecting punishment templates
   - If player specified, opens direct punishment GUI
@@ -181,7 +192,8 @@ This document describes the complete moderation command system for MythModeratio
 - ✅ **MythModerationCommand** - `/mythmoderation <subcommand>`
   - Main administrative command hub
 
-#### Implemented Subcommands:
+#### Implemented Subcommands
+
 - ✅ `/mythmoderation allow <add|check|remove> <player>` - Manage bypass list
 - ✅ `/mythmoderation unlink <player>` - Remove IP associations
 - ✅ `/mythmoderation reload` - Reload configurations
@@ -227,6 +239,7 @@ This document describes the complete moderation command system for MythModeratio
 ## Command Syntax
 
 ### General Format
+
 ```
 /<punishment> <player> [<duration | reason>]{reason} [flags]
 ```
@@ -234,7 +247,7 @@ This document describes the complete moderation command system for MythModeratio
 ### Supported Flags
 
 | Flag | Description | Permission |
-|------|-------------|------------|
+| ------ | ------------- | ------------ |
 | `-d`, `--delete` | Delete a specific entry | `mythmoderation.delete` / `mythmoderation.delete.own` |
 | `-g` | Global punishment (shortcut for `server:global`) | `mythmoderation.server.global` |
 | `-I` | IP-based punishment (UUID+IP) | `mythmoderation.ipban` / `mythmoderation.ipmute` / `mythmoderation.ipwarn` |
@@ -380,18 +393,21 @@ All commands integrate with the database system for:
 ## Advanced Features
 
 ### Template System
+
 - Punishment templates in `templates.yml`
 - Progressive escalation (warn → kick → tempban → ban)
 - Per-template progression tracking
 - GUI-based template selection via `/punish`
 
 ### GeoIP Integration
+
 - MaxMind GeoLite2 database support
 - Country, region, city lookup
 - Flag emoji display
-- Download database from: https://dev.maxmind.com/geoip/geolite2-free-geolocation-data
+- Download database from: <https://dev.maxmind.com/geoip/geolite2-free-geolocation-data>
 
 ### Disguise System
+
 - Packet-level name/skin spoofing
 - LuckPerms rank integration
 - Persistent disguise state
@@ -399,6 +415,7 @@ All commands integrate with the database system for:
 - GUI-based disguise management
 
 ### Vanish System
+
 - Multiple vanish levels
 - Granular permissions (pickup, chat, break, place, attack)
 - Flight toggle on vanish
@@ -406,6 +423,7 @@ All commands integrate with the database system for:
 - PlaceholderAPI integration
 
 ### Proxy Support
+
 - Cross-server punishment synchronization
 - Global lockdown coordination
 - Server list with player counts
@@ -414,6 +432,7 @@ All commands integrate with the database system for:
 ## Permission Nodes
 
 ### Command Permissions
+
 ```yaml
 # Core punishment commands
 mythmoderation.ban: true
@@ -469,6 +488,7 @@ mythmoderation.admin: true
    - Connection pool settings
 
 2. **GeoIP Setup** (optional)
+
    ```yaml
    geoip:
      enabled: true
@@ -476,6 +496,7 @@ mythmoderation.admin: true
    ```
 
 3. **Proxy Configuration** (optional)
+
    ```yaml
    proxy:
      enabled: true
@@ -483,6 +504,7 @@ mythmoderation.admin: true
    ```
 
 4. **Disguise Configuration** (optional)
+
    ```yaml
    disguise:
      enabled: true
@@ -493,6 +515,7 @@ mythmoderation.admin: true
 ## Testing Checklist
 
 For each command, verify:
+
 - ✅ Basic execution works
 - ✅ All flag combinations work correctly
 - ✅ Permissions are properly checked
